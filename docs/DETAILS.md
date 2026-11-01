@@ -107,6 +107,16 @@ its own markers ("[secret removed]") so they are never mistaken for new findings
 
 Input over 100,000 characters is refused with an error; nothing is ever processed partially.
 
+Obfuscation (`redact/normalize.py`): detection runs on a normalized copy of the text and every
+edit is mapped back to the original, which is never rewritten. The copy folds Unicode compatibility
+forms (math alphabets, fullwidth, circled, small capitals), maps lookalike Cyrillic and Greek
+letters inside Latin words (words fully in another script are left alone), drops invisible
+characters and diacritics, and decodes HTML entities and simple tags. Invisible characters are
+also removed from the output. `tools/obfuscation_bench.py` generates 23 disguise techniques for 7
+profanity targets and 4 kinds of personal data (229 variants) plus 12 lookalike-but-innocent texts:
+229/229 caught and 12/12 unchanged, with rules only and with the model. Encodings a human reader
+can't read either (Base64, ROT13, hex) are out of scope: they don't expose anyone to the reader.
+
 Profanity (`redact/profanity.py`) is matched after undoing disguises: joined words
 (motherfucker, clusterfuck), masking (f*ck, bulls**t), leetspeak (sh1t, b!tch), stretched letters
 (fuuuck), plus Filipino profanity (putangina, gago, ulol), while ordinary words with the same

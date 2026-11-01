@@ -153,6 +153,14 @@ Gateway tests use `MockEngine`: the real pipeline, rules, registry, policy trans
 HTTP layer run, with a scripted model. The safeguard tests were checked to fail when the
 safeguard is removed (validation ignoring failures, policy authorization bypassed).
 
+## Obfuscated input
+
+Every field is checked on a normalized view (Unicode fonts, lookalike letters, invisible
+characters and HTML entities folded), so a phone number with zero-width spaces inside or a
+fullwidth email can't slip past the rules, including in `rules_only` technical fields. Edits apply
+to the original text, and invisible characters are stripped from what is returned. Base64, ROT13
+and similar encodings are not decoded.
+
 ## Not built yet
 
 - Phase 3: Dockerfiles, Compose, PostgreSQL. MLX cannot run in a Linux container, so the plan is

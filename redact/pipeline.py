@@ -24,6 +24,7 @@ from dataclasses import asdict, dataclass, field
 from . import checks
 from .core import _find, apply_at, merge_rules_at, rule_problems
 from .entities import Registry
+from .normalize import normalize, normalize_with_map, strip_invisible, to_norm, to_raw
 from .policy import PRESETS, Policy
 from .prompt import read_reply
 
@@ -206,7 +207,8 @@ MONTHS = (r"(?:january|february|march|april|may|june|july|august|september|octob
           r"jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?")
 # Months stay with the model: "told her in March" or "since my operation in August" can date an
 # event that identifies the writer. These never do:
-BARE_TIME = re.compile(r"(?i)^(?:(?:in|during|by|last|next|this)\s+)?q[1-4]$"
+BARE_TIME = re.compile(r"(?i)^(?:(?:in|during|by|last|next|this|the|our)\s+)?q[1-4](?:\s+(?:report|results|review|"
+                       r"numbers|targets?|plan|close))?$"
                        r"|^(?:on\s+)?day\s+\d{1,3}$|^\d{1,2}(?::\d\d)?\s?(?:am|pm)$"
                        r"|^(?:a\s+few|\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s+"
                        r"(?:days?|weeks?|months?)\s+(?:ago|late|early|later)$")
@@ -235,6 +237,14 @@ def sanity(raw, s, e, ed):
         return None, "a numbered work item (sprint, release, build) is not personal"
     if ed["kind"] in ("detail", "place") and BARE_TIME.match(frm):
         return None, "an ordinary time reference (a quarter, a time of day, '3 weeks ago') is not identifying"
+    if ed["kind"] in ("detail", "place") and re.fullmatch(r"(?:[A-Za-z]\W*\s*){2,}", frm) and \
+            all(len(w) == 1 for w in re.findall(r"[A-Za-z]+", frm)):
+        return None, "a run of single letters identifies no one"
+    to = ed.get("to", "")
+    if re.search(r"[^\x00-\x7f]", to) and not re.search(r"\[[^\]]+\]", to):
+        # The model writes English replacements; anything else is invented ("Москва" -> "Мні").
+        neutral = {"name": "someone", "place": "another place"}.get(ed["kind"], "")
+        ed = {**ed, "to": neutral, "rewritten": to}
     if ed["kind"] == "curse" and frm.lower().strip(".,!?") in NOT_PROFANITY:
         return None, f"'{frm}' is not strong profanity; the guidelines keep it"
     if ed["kind"] == "name" and len(frm.split()) == 1:
@@ -391,6 +401,31 @@ def process_chunk(model, raw, doc_id, chunk_id, s, e, cfg):
 # ---------- the whole document ----------
 
 def clean(model, raw, config=None, doc_id=None, seed_items=None, deadline=None):
+    """The whole tool. Detection runs on a normalized view (Unicode fonts, lookalike letters,
+    invisible characters, HTML entities folded: redact/normalize.py); edits are mapped back and
+    applied to the original text, and invisible characters are removed from the output."""
+    cfg = config or Config()
+    norm, spans = normalize_with_map(raw)
+    if spans is None:
+        return _clean(model, raw, cfg, doc_id, seed_items, deadline)
+    nseeds = [(to_norm(spans, s, e), ed) for (s, e), ed in seed_items or []]
+    rep = _clean(model, norm, cfg, doc_id, nseeds, deadline)
+    items = []
+    for (s, e), ed in rep.items:
+        rs, re_ = to_raw(spans, s, e)
+        items.append(((rs, re_), {**ed, "from": raw[rs:re_], **({"normalized": ed["from"]} if raw[rs:re_] != ed["from"] else {})}))
+    for c in rep.chunks:
+        c.start, c.end = to_raw(spans, c.start, c.end)
+        c.entities = [(to_raw(spans, *span), ed) for span, ed in c.entities]
+    for ent in rep.registry.entities:
+        for occ in ent.occurrences:
+            occ.start, occ.end = to_raw(spans, occ.start, occ.end)
+    text = strip_invisible(apply_at(raw, items))
+    validation = checks.validate(normalize(text), items, rep.registry, rep.chunks, cfg.large_edit_words, cfg.policy)
+    return Report(rep.doc_id, raw, rep.chunks, items, rep.registry, text, validation, rep.model_ms)
+
+
+def _clean(model, raw, config=None, doc_id=None, seed_items=None, deadline=None):
     """seed_items: ((start, end), edit) pairs known before the model runs (for example a whole
     form field the caller declared a name); they join the rule merge and the registry, so the
     same value is found elsewhere in the document. deadline: a time.monotonic() value; chunks
@@ -436,5 +471,6 @@ def apply_selection(report, enabled_ids, config=None):
     cfg = config or Config()
     keep = set(enabled_ids)
     items = [(span, ed) for span, ed in report.items if ed["id"] in keep]
-    text = apply_at(report.raw, items)
-    return text, checks.validate(text, items, report.registry, report.chunks, cfg.large_edit_words, cfg.policy)
+    text = strip_invisible(apply_at(report.raw, items))
+    return text, checks.validate(normalize(text), items, report.registry, report.chunks, cfg.large_edit_words,
+                                 cfg.policy)

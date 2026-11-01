@@ -328,6 +328,20 @@ def feedback_warnings_go_to_the_writer_not_a_reviewer():
 
 
 @test
+def obfuscated_pii_caught_in_fields_and_technical_text():
+    zw = "\u200b"
+    with client() as c:
+        r = post(c, {"source": "s", "data": {
+            "message": f"Reach me at 0917{zw}555{zw}0142 or ｊｏｈｎ＠ｅｘａｍｐｌｅ．ｃｏｍ.",
+            "error_log": f"login failed, pass{zw}word=Hunt\u00ader2!x for ｊｏｈｎ＠ｅｘａｍｐｌｅ．ｃｏｍ"}})
+        d = r.json()["sanitized_data"]
+        dump = json.dumps(d, ensure_ascii=False)
+        for leak in ("0917", "555", "ｊｏｈｎ", "Hunt"):
+            assert leak not in dump, (leak, d)
+        assert zw not in dump and "\u00ad" not in dump, "invisible characters must not reach the output"
+
+
+@test
 def residual_pii_blocks():
     # The registry knows "Mark Tan" but deliberately skips "Mark" at a sentence start (it could be
     # the verb). The final validation still finds the registered name, so delivery is blocked.

@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 
 from redact import checks
 from redact.core import apply_at, merge_rules_at
+from redact.normalize import normalize, normalize_with_map, strip_invisible, to_raw
 
 SEP = "\n\n"
 MARKER_CATEGORY = {
@@ -181,23 +182,25 @@ def sanitize(engine, policy, data, settings, preserve_structure=True):
                 inside.append(((cs, ce), ed))
             edits = plan(text, inside, fs, path)
             applied += edits
-            out_fields[path] = apply_at(text[fs:fe], edits)
+            out_fields[path] = strip_invisible(apply_at(text[fs:fe], edits))
     else:
         for path, fs, fe in model_fields:
             out_fields[path] = text[fs:fe]
 
     for path, value in rules_fields:
-        items = merge_rules_at(value, [], policy.rules)
+        norm, spans = normalize_with_map(value)       # rules run on the normalized view too
+        items = [((to_raw(spans, s, e)), {**ed, "from": value[slice(*to_raw(spans, s, e))]})
+                 for (s, e), ed in merge_rules_at(norm, [], policy.rules)]
         edits = plan(value, items, 0, path)
         applied += edits
-        out_fields[path] = apply_at(value, edits)
+        out_fields[path] = strip_invisible(apply_at(value, edits))
 
     # Validate exactly what would be delivered.
     ordered = [out_fields[p] for p, _ in fields]
     clean_doc = SEP.join(ordered)
     chunk_results = report.chunks if report is not None else []
     registry = report.registry if report is not None else _EmptyRegistry()
-    v = checks.validate(clean_doc, applied, registry, chunk_results, 12, policy.rules)
+    v = checks.validate(normalize(clean_doc), applied, registry, chunk_results, 12, policy.rules)
     kept = {c for c in ("PROFANITY", "DATE", "SALARY", "DETAIL", "LOCATION", "PERSON") if policy.action_for(c) == "keep"}
 
     def direct_category(d):

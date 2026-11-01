@@ -817,6 +817,49 @@ def t60_profanity_rule_wins_over_a_name_misread():
     assert rep.text == "late na naman ang sweldo.", rep.text
 
 
+# ---- Obfuscation: Unicode, invisible characters, encodings ----
+@test
+def t61_unicode_and_invisible_obfuscation_caught():
+    zw = "\u200b"
+    cases = ["That 𝐦𝐨𝐭𝐡𝐞𝐫𝐟𝐮𝐜𝐤𝐞𝐫 took my shift.", "That ｍｏｔｈｅｒｆｕｃｋｅｒ took my shift.", "That ⓜⓞⓣⓗⓔⓡⓕⓤⓒⓚⓔⓡ took my shift.",
+             "That ᴍᴏᴛʜᴇʀꜰᴜᴄᴋᴇʀ took my shift.", "That mоtherfuсker took my shift.", f"That mother{zw}fucker took my shift.",
+             "That mother fucker took my shift.", "That muthafucka took my shift.", "That m@th3r#uck3r took my shift.",
+             "That &#109;otherfucker took my shift.", "That m**********r took my shift."]
+    for doc in cases:
+        assert clean(NONE, doc).text == "That jerk took my shift.", (doc, clean(NONE, doc).text)
+    assert clean(NONE, "This is f u c k i n g unfair.").text == "This is unfair."
+
+
+@test
+def t62_obfuscated_personal_data_caught_and_original_kept_elsewhere():
+    zw = "\u200b"
+    rep = clean(NONE, f"Call me at 0917{zw}555{zw}0142 or email ａｎａ．ｒｅｙｅｓ＠ｃｏｒｐ．ｃｏｍ, José.")
+    assert rep.text == "Call me at [phone removed] or email [email removed], José.", rep.text
+    for (s, e), ed in rep.items:
+        assert rep.raw[s:e] == ed["from"], (rep.raw[s:e], ed["from"])
+
+
+@test
+def t63_lookalike_text_in_other_scripts_and_emoji_untouched():
+    doc = ("The café serves crème brûlée. AT&T and R&D at 3pm, x² + ½. Москва и сука. Ελλάδα. "
+           "👨\u200d👩\u200d👧 photo. Please assess the class. Shiitake again. Ｗｅ ｗｏｎ.")
+    rep = clean(NONE, doc)
+    assert rep.text == doc, rep.text
+
+
+@test
+def t64_invisible_characters_removed_from_output():
+    rep = clean(NONE, "The sched\u200bule chan\u2060ged ag\u00adain.")
+    assert rep.text == "The schedule changed again.", repr(rep.text)
+
+
+@test
+def t65_model_cannot_write_non_english_replacements_or_edit_letter_lists():
+    doc = "Москва is where the list a b c d came from."
+    rep = clean(Stub(lambda t, m: edits(("place", "Москва", "Мні"), ("detail", "a b c d", "a few items"))), doc)
+    assert "Мні" not in rep.text and "a b c d" in rep.text, rep.text
+
+
 # Offsets: every edit's span text equals its "from"
 @test
 def t15_offsets_match_original_text():
