@@ -36,9 +36,11 @@ CONFUSABLE = {
     "Α": "A", "Β": "B", "Ε": "E", "Ζ": "Z", "Η": "H", "Ι": "I", "Κ": "K", "Μ": "M", "Ν": "N", "Ο": "O",
     "Ρ": "P", "Τ": "T", "Υ": "Y", "Χ": "X",
 }
+PERCENT = re.compile(r"(?:%[0-9A-Fa-f]{2})+")
+ESCAPE = re.compile(r"(?:\\x[0-9A-Fa-f]{2}|\\u[0-9A-Fa-f]{4})+")
 ENTITY = re.compile(r"&(?:#\d{1,7}|#[xX][0-9a-fA-F]{1,6}|[a-zA-Z]{2,10});")
 TAG = re.compile(r"</?[a-zA-Z][a-zA-Z0-9]{0,10}(?:\s[^<>]{0,80})?/?>")
-SUSPECT = re.compile(r"[^\x00-\x7f]|&#|&[a-zA-Z]{2,10};|</?[a-zA-Z]")
+SUSPECT = re.compile(r"[^\x00-\x7f]|&#|&[a-zA-Z]{2,10};|</?[a-zA-Z]|%[0-9A-Fa-f]{2}|\\[xu][0-9A-Fa-f]{2}")
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿️]")
 
 
@@ -57,6 +59,15 @@ def normalize_with_map(raw):
         if m:
             decoded = html.unescape(m.group(0))
             if decoded != m.group(0):
+                for ch in decoded:
+                    out.append(ch)
+                    spans.append((m.start(), m.end()))
+                i = m.end()
+                continue
+        m = PERCENT.match(raw, i) if raw[i] == "%" else (ESCAPE.match(raw, i) if raw[i] == "\\" else None)
+        if m:
+            decoded = _decode(m.group(0))
+            if decoded:
                 for ch in decoded:
                     out.append(ch)
                     spans.append((m.start(), m.end()))
@@ -88,6 +99,20 @@ def normalize_with_map(raw):
     return "".join(chars), spans
 
 
+def _decode(seq):
+    """%66%75 or \\x62\\x61 or \\u0062 -> text, only if the result is plain printable text."""
+    try:
+        if seq.startswith("%"):
+            text = bytes.fromhex(seq.replace("%", "")).decode("utf-8")
+        elif seq.startswith("\\x"):
+            text = bytes.fromhex(seq.replace("\\x", "")).decode("utf-8")
+        else:
+            text = "".join(chr(int(h, 16)) for h in re.findall(r"\\u([0-9A-Fa-f]{4})", seq))
+    except (ValueError, UnicodeDecodeError):
+        return None
+    return text if text and all(c.isprintable() and not c.isspace() for c in text) else None
+
+
 def normalize(raw):
     return normalize_with_map(raw)[0]
 
@@ -99,7 +124,18 @@ def to_raw(spans, s, e):
     if s >= len(spans):
         end = spans[-1][1] if spans else 0
         return end, end
-    return spans[s][0], spans[max(s, e - 1)][1]
+    rs, re_ = spans[s][0], spans[max(s, e - 1)][1]
+    return rs, re_
+
+
+def widen_over_tags(raw, s, e):
+    """If a span cuts through HTML tags ("bas</b><i>tard"), take the surrounding tags with it so the
+    replacement doesn't leave them unbalanced."""
+    if "<" not in raw[s:e]:
+        return s, e
+    before = re.search(r"(?:<[^<>]{1,80}>)+$", raw[:s])
+    after = re.match(r"(?:<[^<>]{1,80}>)+", raw[e:])
+    return (before.start() if before else s), (e + after.end() if after else e)
 
 
 def to_norm(spans, s, e):

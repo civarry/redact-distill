@@ -29,7 +29,7 @@ By type: names 98%, contact details 100%, places 90%, other identifying details 
 
 It runs fully offline on a Mac in about half a second per message, using about 1.2 GB of
 memory. It also passed 45 of 48 test cases written independently by ChatGPT, and caught all
-229 disguised variants in the obfuscation benchmark (`tools/obfuscation_bench.py`).
+516 disguised variants in the obfuscation benchmark (`tools/obfuscation_bench.py`).
 
 ## How it works
 
@@ -42,7 +42,8 @@ memory. It also passed 45 of 48 test cases written independently by ChatGPT, and
    profanity) are caught by rules, not left to the model.
 4. **Disguises don't work.** Text is normalized before checking, so "fonts" like 𝐦𝐨𝐭𝐡𝐞𝐫,
    ｆｕｌｌｗｉｄｔｈ letters, lookalike letters from other alphabets, invisible characters inside a
-   phone number, and HTML codes are all caught. Invisible characters are removed from the output,
+   phone number, words broken up with spaces, dots, line breaks or HTML tags, and URL or hex
+   codes are all caught. Invisible characters are removed from the output,
    since they can carry a hidden fingerprint of the writer.
 5. **Nothing is sent unchecked.** Long text is split into parts, every part is checked, and
    anything that couldn't be fully cleaned is flagged instead of passed through.

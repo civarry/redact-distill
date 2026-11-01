@@ -54,29 +54,30 @@ SHIT_NOUN_BEFORE = re.compile(r"(?i)\b(?:is|was|the|this|that|such|of|total|comp
 
 def normalize(word):
     w = word.lower().translate(LEET)
-    w = re.sub(r"(?<=\w)[.\-_'](?=\w)", "", w)       # f-ck, f.u.c.k
+    w = re.sub(r"(?<=[\w*])[.\-_'·•~…]+(?=[\w*])", "", w)   # f-ck, f.u.c.k, mo...ther
     w = re.sub(r"([a-z])\1+", r"\1", w)              # fuuuck -> fuck, asshole -> ashole
     return w
 
 
-def _matches(norm):
-    """(kind) for a normalized word, or None. * stands for one to three missing letters."""
+def _matches(norm, strict=False):
+    """(kind) for a normalized word, or None. * stands for missing letters. strict skips the loose
+    "contains motherf" fallback, for words assembled from several pieces."""
     if "*" in norm:
         candidates = ["fucking", "fuckin", "fucker", "fuck", "fucked", "shit", "shity", "bulshit", "bullshit", "bitch", "biches",
                       "ashole", "asholes", "motherfucker", "dick", "dickhead", "bastard", "puta", "putangina", "gago"]
         # A run of k stars hides about k letters ("m**********r" hides ten): allow k-1 to k+1.
         body = re.escape(norm).replace(r"\*", "*")
         pat = re.compile("^" + re.sub(r"\*+", lambda m: f"[a-z]{{{max(1, len(m.group(0)) - 1)},{len(m.group(0)) + 2}}}", body) + "$")
-        for c in candidates:
+        for c in sorted(candidates, key=lambda c: abs(len(c) - len(norm))):   # f*** -> fuck, not fucking
             if pat.match(c):
                 return _matches(c)
         return None
     for pat, kind in ROOTS:
         if pat.match(norm):
             return kind
-    if re.search(r"(?:moth|muth|mud|mot)(?:er|a|ah)f", norm):
+    if not strict and re.search(r"(?:moth|muth|mud|mot)(?:er|a|ah)f", norm):
         return "insult"
-    if len(norm) >= 8:                       # one letter off a long word: motherfucer, putagina
+    if len(norm) >= 8 and not strict:        # one letter off a long word: motherfucer, putagina
         for cand, kind in LONG_WORDS:
             if abs(len(cand) - len(norm)) <= 1 and _within_one(norm, cand):
                 return kind
@@ -115,12 +116,14 @@ def _case(original, replacement):
 
 
 SPACED = re.compile(r"(?<![A-Za-z])(?:[A-Za-z*@$!][ .\-_]){3,}[A-Za-z*@$!](?![A-Za-z])")
+JOIN_GAP = re.compile(r"[ \t\n\r.…·•_~*-]{1,4}")
+MASKED = re.compile(r"(?<![\w*])[A-Za-z]{1,4}(?:[-_]{2,}[A-Za-z]{0,4})+(?![\w*])")
 SPLIT_FIRST = {"mother", "motha", "mutha", "muther", "bul", "bull", "dip", "cluster", "horse", "as", "ass", "tang",
                "putang", "puta", "jack", "dick", "shit"}
 
 
 def _hit(raw, s, e, word, kind):
-    before = raw[max(0, s - 25):s]
+    before = re.sub(r"(?<=\w)[.\-_](?=\w)", "", raw[max(0, s - 25):s])     # "Y.o.u " reads as "You "
     norm = normalize(word.replace(" ", ""))
     if kind == "insult":
         if NOUN_BEFORE.search(before):
@@ -139,6 +142,9 @@ def _hit(raw, s, e, word, kind):
         to = ""
     if to == "" and raw[e:e + 1] == "," and (s == 0 or re.search(r"[.!?\n]\s*$", raw[:s])):
         e += 1
+    son = re.search(r"(?i)\bson\s+of\s+an?\s+$", before)
+    if son and kind == "insult":                            # "son of a bitch" is one insult
+        s, to = s - len(son.group(0)), _case(word, "jerk")
     the = re.search(r"(?i)\bthe\s+$", before)
     if to == "" and kind == "interjection" and the:      # "what the f u c k" -> "what"
         s -= len(the.group(0))
@@ -152,22 +158,55 @@ def detect(raw):
     def free(s, e):
         return not any(s < b and a < e for a, b in taken)
 
-    for m in SPACED.finditer(raw):           # "f u c k i n g", "s.h.i.t"
-        joined = re.sub(r"[ .\-_]", "", m.group(0))
-        kind = _matches(normalize(joined))
-        if kind:
-            hits.append(_hit(raw, m.start(), m.end(), joined, kind))
-            taken.append((m.start(), m.end()))
-    toks = list(TOKEN.finditer(raw))
-    for a, b in zip(toks, toks[1:]):         # "mother fucker", "bull shit", "tang ina"
-        gap = raw[a.end():b.start()]
-        if gap not in (" ", "-") or normalize(a.group(0)) not in SPLIT_FIRST or not free(a.start(), b.end()):
+    for m in SPACED.finditer(raw):           # "f u c k i n g", "s.h.i.t", "Y.o.u a.s.s.h.o.l.e"
+        letters = list(re.finditer(r"[^ .\-_]", m.group(0)))
+        found = None
+        for lead in range(0, min(3, len(letters) - 3)):          # "a f u c k": the article isn't part of it
+            for trail in range(0, min(2, len(letters) - lead - 3)):
+                part = letters[lead:len(letters) - trail]
+                kind = _matches(normalize("".join(x.group(0) for x in part)))
+                if kind:
+                    found = (m.start() + part[0].start(), m.start() + part[-1].end(), kind)
+                    break
+            if found:
+                break
+        if found:
+            s0, e0, kind = found
+            hits.append(_hit(raw, s0, e0, raw[s0:e0], kind))
+            taken.append((s0, e0))
             continue
-        joined = a.group(0) + b.group(0)
-        kind = _matches(normalize(joined)) or (_matches("tangina") if normalize(joined) in ("tangina", "putangina") else None)
-        if kind:
-            hits.append(_hit(raw, a.start(), b.end(), joined, kind))
-            taken.append((a.start(), b.end()))
+        for part in re.finditer(r"\S+", m.group(0)):       # each space-separated piece on its own
+            pk = _matches(normalize(re.sub(r"[.\-_]", "", part.group(0))))
+            ps, pe = m.start() + part.start(), m.start() + part.end()
+            if pk and free(ps, pe):
+                hits.append(_hit(raw, ps, pe, part.group(0), pk))
+                taken.append((ps, pe))
+    for m in MASKED.finditer(raw):           # "f---", "sh--", "b----h"
+        if free(m.start(), m.end()):
+            kind = _matches(re.sub(r"[-_]", "*", m.group(0).lower()))
+            if kind:
+                hits.append(_hit(raw, m.start(), m.end(), m.group(0), kind))
+                taken.append((m.start(), m.end()))
+    toks = list(TOKEN.finditer(raw))
+    for k in range(len(toks)):               # "mother fucker", "moth⏎erfucker", "mother⇥fucker", "bull shit"
+        for size in (3, 2):
+            group = toks[k:k + size]
+            if len(group) < size or not free(group[0].start(), group[-1].end()):
+                continue
+            gaps = [raw[x.end():y.start()] for x, y in zip(group, group[1:])]
+            if not all(JOIN_GAP.fullmatch(g) for g in gaps):
+                continue
+            first = normalize(group[0].group(0))
+            pieces_match = [bool(_matches(normalize(x.group(0)))) for x in group]
+            if any(pieces_match) and not (size == 2 and first in SPLIT_FIRST):
+                continue                    # a whole word is already profanity: not a disguised split
+            joined = "".join(x.group(0) for x in group)
+            kind = _matches(normalize(joined), strict=True)
+            deliberate = any(re.search(r"[\n\t]", g) for g in gaps)   # a line break or tab mid-word
+            if kind and (first in SPLIT_FIRST or len(normalize(joined)) >= 8 or (deliberate and len(normalize(joined)) >= 4)):
+                hits.append(_hit(raw, group[0].start(), group[-1].end(), joined, kind))
+                taken.append((group[0].start(), group[-1].end()))
+                break
     for m in TOKEN.finditer(raw):
         if not free(m.start(), m.end()):
             continue

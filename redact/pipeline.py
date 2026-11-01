@@ -24,7 +24,7 @@ from dataclasses import asdict, dataclass, field
 from . import checks
 from .core import _find, apply_at, merge_rules_at, rule_problems
 from .entities import Registry
-from .normalize import normalize, normalize_with_map, strip_invisible, to_norm, to_raw
+from .normalize import normalize, normalize_with_map, strip_invisible, to_norm, to_raw, widen_over_tags
 from .policy import PRESETS, Policy
 from .prompt import read_reply
 
@@ -194,7 +194,8 @@ nga""".split())
 CALLED = re.compile(r"(?i)\b(?:product|app|application|tool|software|system|platform|brand|model|feature|"
                     r"service|bot|device|plan|module)\s+(?:is\s+|was\s+)?(?:called|named)\s+$")
 PRONOUNS = {"he", "she", "him", "her", "his", "hers", "they", "them", "their", "theirs", "i", "me", "my", "we",
-            "us", "our", "you", "your", "it"}
+            "us", "our", "you", "your", "it", "you're", "youre", "you’re", "ur", "u", "ya", "yall", "y'all",
+            "you'll", "you've", "youve", "yours", "yourself", "i'm", "im", "he's", "she's", "they're"}
 VERB_AFTER = {"the", "a", "an", "you", "we", "it", "this", "that", "there", "my", "our", "your", "i", "me", "us"}
 PRODUCT_NOUNS = set("""theme banner notice page button plan package edition mode color colour collection sale promo
 feature template app menu tab screen setting settings option period widget tier bundle""".split())
@@ -253,7 +254,7 @@ def sanity(raw, s, e, ed):
             return None, f"'{frm}' is an ordinary word, not a name"
     if ed["kind"] == "name" and CALLED.search(raw[max(0, s - 45):s]):
         return None, f"'{frm}' is the name of a product or tool, not a person"
-    if ed["kind"] == "name" and frm.lower() in PRONOUNS:
+    if ed["kind"] == "name" and re.sub(r"[.\s\-_]", "", frm.lower()) in PRONOUNS | {"youre"}:
         return None, f"'{frm}' is a pronoun and identifies nobody"
     if ed["kind"] == "name":
         words = frm.split()
@@ -412,7 +413,7 @@ def clean(model, raw, config=None, doc_id=None, seed_items=None, deadline=None):
     rep = _clean(model, norm, cfg, doc_id, nseeds, deadline)
     items = []
     for (s, e), ed in rep.items:
-        rs, re_ = to_raw(spans, s, e)
+        rs, re_ = widen_over_tags(raw, *to_raw(spans, s, e))
         items.append(((rs, re_), {**ed, "from": raw[rs:re_], **({"normalized": ed["from"]} if raw[rs:re_] != ed["from"] else {})}))
     for c in rep.chunks:
         c.start, c.end = to_raw(spans, c.start, c.end)

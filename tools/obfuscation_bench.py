@@ -4,7 +4,8 @@
     .venv/bin/python tools/obfuscation_bench.py --model    # with the trained model
 
 For each target (profanity and personal data) and each technique, the disguised value is placed in
-a sentence and run through the full pipeline. Caught = the disguised value is gone from the output.
+a sentence and run through the full pipeline. Caught = the disguised value is gone from the output (and in "You're a ..." sentences, "You're" is
+kept: the model must not rename the reader as a person).
 A separate clean set checks the other side: lookalike-but-innocent text must come back unchanged.
 """
 
@@ -71,6 +72,15 @@ WORD_ONLY = {
     "spaces between letters": lambda w: " ".join(w),
     "repeated letters": lambda w: "".join(c * 3 if c in "aeiou" else c for c in w),
     "symbol for letter": lambda w: w.replace("o", "@", 1) if "o" in w else w.replace("u", "#", 1),
+    "newline inside": lambda w: w[: len(w) // 2] + "\n" + w[len(w) // 2:],
+    "tab inside": lambda w: w[: len(w) // 2] + "\t" + w[len(w) // 2:],
+    "punctuation runs": lambda w: w[:2] + "..." + w[2:4] + "..." + w[4:],
+    "dash mask": lambda w: w[0] + "-" * (len(w) - 1),
+    "url encoding": lambda w: "".join(f"%{ord(c):02X}" for c in w),
+    "hex escapes": lambda w: "".join(f"\\x{ord(c):02x}" for c in w),
+    "html tags split": lambda w: f"<b>{w[:3]}</b><i>{w[3:]}</i>",
+    "fullwidth + leet + zero-width": lambda w: "".join(FULL.get(c, c) for c in w[:2]) + "\u200b" + every_other(LEET)(w[2:]),
+    "math bold + cyrillic": lambda w: "".join(BOLD.get(c, c) for c in w[:3]) + mapc(CYR)(w[3:]),
 }
 PROFANITY = ["motherfucker", "fucking", "bullshit", "asshole", "bitch", "putangina", "gago"]
 PII = {"email": "ana.reyes@corp.example.com", "phone": "0917 555 0142", "card": "4111 1111 1111 1111",
@@ -85,6 +95,8 @@ CLEAN = [
     "Shiitake mushrooms again in the canteen.", "I did kung fu and got a BS degree, damn it, what the hell.",
     "The list items were a b c d and then e.", "Our reputation and computation are fine, said the deputy.",
     "Ｗｅ ｗｏｎ the regional award this year.", "The 𝐐𝟑 report is finally done.",
+    "Please send the report\nby Friday so we can go\nhome early.", "Items:\n- shift swap\n- bus pass\n- gas allowance",
+    "We hit 50% of target, see C:\\xfiles and 100%25 complete.", "Use the <b>bold</b> button to save.",
 ]
 
 
@@ -105,12 +117,13 @@ def main():
     for tech, fn in {**TECHNIQUES, **WORD_ONLY}.items():
         for w in PROFANITY:
             dis = fn(w)
-            out = clean(model, SENTENCE["profanity"].format(dis)).text
-            ok = dis not in out and w not in out
-            rates[tech][0] += ok
-            rates[tech][1] += 1
-            if not ok:
-                misses.append((tech, dis, out))
+            for template in (SENTENCE["profanity"], "You're a {}."):
+                out = clean(model, template.format(dis)).text
+                ok = dis not in out and w not in out and not ("You're" in template and "You're" not in out)
+                rates[tech][0] += ok
+                rates[tech][1] += 1
+                if not ok:
+                    misses.append((tech, dis, out))
         if tech in WORD_ONLY:
             continue
         for kind, value in PII.items():

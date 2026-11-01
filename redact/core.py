@@ -289,8 +289,10 @@ def merge_rules_at(raw, items, policy=None):
         if not touching:
             items.append(((s, e), ed))
             continue
-        if ed["kind"] == "curse" and all(it[1].get("kind") == "name" for it in touching):
-            # The model read a curse as a name ("Putangina" -> "Someone"): the profanity rule wins.
+        if ed["kind"] == "curse" and all(it[1].get("kind") in ("name", "curse") for it in touching) \
+                and all(len(raw[a:b].split()) <= len(raw[s:e].split()) + 1 for (a, b), _ in touching):
+            # The model read a curse as a name ("Putangina" -> "Someone"), or deleted it where the
+            # rule knows a grammatical replacement ("such a b!tch" -> "such a jerk"): the rule wins.
             items = [it for it in items if it not in touching] + [((s, e), ed)]
             continue
         if len(touching) == 1:

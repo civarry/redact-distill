@@ -860,6 +860,36 @@ def t65_model_cannot_write_non_english_replacements_or_edit_letter_lists():
     assert "Мні" not in rep.text and "a b c d" in rep.text, rep.text
 
 
+@test
+def t66_user_obfuscation_suite_rules():
+    cases = {
+        "What the f--- is wrong with you?": "What is wrong with you?",
+        "You are a moth\n erfucker.": "You are a jerk.",
+        "You are a mother\tfucker.": "You are a jerk.",
+        "You are a mo...ther...fucker.": "You are a jerk.",
+        "What the %66%75%63%6B is this?": "What is this?",
+        "You're a \\x62\\x61\\x73\\x74\\x61\\x72\\x64.": "You're a jerk.",
+        "You're a <b>bas</b><i>tard</i>.": "You're a jerk.",
+        "You're a complete son of a bitch.": "You're a complete jerk.",
+        "What a load of bullsh*t.": "What a load of nonsense.",
+        "Y.o.u a.s.s.h.o.l.e.": "Y.o.u jerk.",
+        "That motherfucker took my shift again.": "That jerk took my shift again.",
+        "The meeting was at 50% capacity, see C:\\xfiles and 100%25 done.": "The meeting was at 50% capacity, see C:\\xfiles and 100%25 done.",
+        "You're a 𝗱𝗮𝗺𝗻 idiot.": "You're a 𝗱𝗮𝗺𝗻 idiot.",
+    }
+    for doc, want in cases.items():
+        got = clean(NONE, doc).text
+        assert got == want, (doc, got)
+
+
+@test
+def t67_model_deletion_loses_to_grammar_aware_rule_and_you_is_not_a_name():
+    rep = clean(Stub(lambda t, m: edits(("name", "Y.o.u", "Someone"), ("curse", "a.s.s.h.o.l.e", ""))), "Y.o.u a.s.s.h.o.l.e.")
+    assert rep.text == "Y.o.u jerk.", rep.text
+    rep = clean(Stub(lambda t, m: edits(("curse", "b!tch", ""))), "You're such a b!tch.")
+    assert rep.text == "You're such a jerk.", rep.text
+
+
 # Offsets: every edit's span text equals its "from"
 @test
 def t15_offsets_match_original_text():
