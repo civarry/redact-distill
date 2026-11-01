@@ -207,6 +207,10 @@ class Registry:
                         continue
                     if match == "alias" and pat.lower() in EVERYDAY and sentence_start(raw, s):
                         continue
+                    prev = re.search(r"([A-Z][a-z'’-]+)\s+$", raw[max(0, s - 30):s])
+                    if match == "alias" and prev and not sentence_start(raw, s - len(prev.group(0))) \
+                            and prev.group(1) not in ent.canonical.split():
+                        continue                    # "Moby Dick" is not "Dick Smith": another name or a title
                     nxt_word = re.match(r"\s+([A-Za-z]+)", raw[e:])
                     if ent.type == "name" and nxt_word and nxt_word.group(1).lower() in PRODUCT_WORDS:
                         continue                    # "Grace period", "Rose Gold theme": not the person

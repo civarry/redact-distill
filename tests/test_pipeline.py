@@ -890,6 +890,33 @@ def t67_model_deletion_loses_to_grammar_aware_rule_and_you_is_not_a_name():
     assert rep.text == "You're such a jerk.", rep.text
 
 
+@test
+def t68_wider_curse_list_and_context_words():
+    for w in ["cunt", "whore", "slut", "douchebag", "jackass", "wanker", "bollocks", "arsehole", "kingina", "pakshet",
+              "punyemas", "bwakanangina", "c*nt", "wh0re", "d o u c h e b a g", "j*****s"]:
+        doc = f"Honestly you are such a {w} to all of us."
+        assert w not in clean(NONE, doc).text, (w, clean(NONE, doc).text)
+    for doc in ["You're such a dick to the new hires.", "He is a prick.", "What a cock."]:
+        out = clean(NONE, doc).text
+        assert "jerk" in out, (doc, out)
+    for doc in ["Dick Smith from accounting approved it.", "The cock crowed at 5am.", "A fluffy pussy cat named Mochi.",
+                "It hurt like a pin prick.", "Leche flan sa canteen."]:
+        assert clean(NONE, doc).text == doc, (doc, clean(NONE, doc).text)
+
+
+@test
+def t69_alias_after_another_capitalized_word_is_not_the_person():
+    doc = ("Dick Smith from accounting approved the overtime request for the whole team last Friday afternoon.\n\n"
+           "Later Smith said Moby Dick was his favorite book.")
+    calls = {"n": 0}
+
+    def ans(t, m):
+        calls["n"] += 1
+        return edits(("name", "Dick Smith", "Someone")) if calls["n"] == 1 else '{"edits": []}'
+    rep = clean(Stub(ans), doc)
+    assert "Moby Dick" in rep.text and "Smith" not in rep.text, rep.text
+
+
 # Offsets: every edit's span text equals its "from"
 @test
 def t15_offsets_match_original_text():

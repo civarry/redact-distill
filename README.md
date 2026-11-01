@@ -29,7 +29,7 @@ By type: names 98%, contact details 100%, places 90%, other identifying details 
 
 It runs fully offline on a Mac in about half a second per message, using about 1.2 GB of
 memory. It also passed 45 of 48 test cases written independently by ChatGPT, and caught all
-516 disguised variants in the obfuscation benchmark (`tools/obfuscation_bench.py`).
+964 disguised variants in the obfuscation benchmark (`tools/obfuscation_bench.py`).
 
 ## How it works
 

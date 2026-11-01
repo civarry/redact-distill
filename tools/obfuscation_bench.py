@@ -82,7 +82,8 @@ WORD_ONLY = {
     "fullwidth + leet + zero-width": lambda w: "".join(FULL.get(c, c) for c in w[:2]) + "\u200b" + every_other(LEET)(w[2:]),
     "math bold + cyrillic": lambda w: "".join(BOLD.get(c, c) for c in w[:3]) + mapc(CYR)(w[3:]),
 }
-PROFANITY = ["motherfucker", "fucking", "bullshit", "asshole", "bitch", "putangina", "gago"]
+PROFANITY = ["motherfucker", "fucking", "bullshit", "asshole", "bitch", "putangina", "gago", "cunt", "whore",
+             "douchebag", "wanker", "kingina", "pakshet", "tarantado"]
 PII = {"email": "ana.reyes@corp.example.com", "phone": "0917 555 0142", "card": "4111 1111 1111 1111",
        "password": "Winter2026!"}
 SENTENCE = {"profanity": "Honestly that {} keeps changing our schedule.",
@@ -97,6 +98,9 @@ CLEAN = [
     "Ｗｅ ｗｏｎ the regional award this year.", "The 𝐐𝟑 report is finally done.",
     "Please send the report\nby Friday so we can go\nhome early.", "Items:\n- shift swap\n- bus pass\n- gas allowance",
     "We hit 50% of target, see C:\\xfiles and 100%25 complete.", "Use the <b>bold</b> button to save.",
+    "Moby Dick is a classic novel about a whale.", "The cock crowed at 5am near the farm.",
+    "Our office cat is a fluffy pussy cat.", "It hurt like a pin prick.",
+    "Leche flan sa canteen, hayop ka sa sarap.", "Scunthorpe and Essex offices, a cocktail and a class assessment.",
 ]
 
 

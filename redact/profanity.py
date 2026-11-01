@@ -39,13 +39,45 @@ ROOTS = [
     (re.compile(r"^f(?:u|a|o)?c?k(?:ed|d)?(?:\s*up)?$|^f(?:u|o)?q$|^ph(?:u|a)c?k$|^fk$|^fuk$"), "interjection"),
     (re.compile(r"^(?:bul+|horse)?shi?t(?:ty|e|z)?s?$|^(?:bul+|horse)?sh(?:i|y)t$"), "shit"),
     (re.compile(r"^fu?ck(?:er|a|ah)s?$|^fker$|^dipshi?t(?:s)?$|^shi?thead(?:s)?$|^dickhead(?:s)?$|^jackas+(?:es)?$|^dumb?as+$|^as+h(?:o|0)le?s?$|"
-                r"^as+wipe$|^bastard(?:s)?$|^bi(?:a|y)?tch(?:es|y)?$|^bych$|^twat(?:s)?$|^wanker(?:s)?$|^prick(?:s)?$"),
+                r"^as+wipe$|^bastard(?:s)?$|^bi(?:a|y)?tch(?:es|y)?$|^bych$|^twat(?:s)?$|^wanker(?:s)?$"),
      "insult"),
     (re.compile(r"^(?:wtf|stfu|gtfo)$"), "interjection"),
     # Filipino
     (re.compile(r"^(?:puta(?:ng)?|p(?:u|o)tang?ina(?:ng|mo)?|tang?ina(?:ng|mo)?|punyeta|pakyu)$"), "interjection"),
     (re.compile(r"^(?:gago|ulol|olol|tarantado|tarantada|kupal|hinayupak)$"), "insult"),
 ]
+
+# Every word here is matched in every disguise (fonts, masks, leetspeak, spacing...). Keys are
+# normalized forms: lowercase, double letters collapsed (pussy -> pusy, jackass -> jackas).
+WORDS = {
+    # English insults (become "jerk" after an article: "such a jerk")
+    "cunt": "insult", "cunts": "insult", "whore": "insult", "whores": "insult", "slut": "insult", "sluts": "insult",
+    "douche": "insult", "douchebag": "insult", "douchebags": "insult", "arsehole": "insult", "arseholes": "insult",
+    "jackas": "insult", "dumbas": "insult", "wanker": "insult", "twat": "insult", "sonofabitch": "insult",
+    "motherfucker": "insult", "bastard": "insult", "bitch": "insult", "ashole": "insult", "dickhead": "insult",
+    # English nonsense-nouns (become "nonsense" where a noun fits)
+    "bolocks": "shit", "bulshit": "shit", "horseshit": "shit",
+    # Filipino (deleted; insults become "jerk" after an article)
+    "kingina": "interjection", "kinginamo": "interjection", "inamo": "interjection", "tangnamo": "interjection",
+    "tangna": "interjection", "pakshet": "interjection", "pakingshet": "interjection", "punyemas": "interjection",
+    "bwakanangina": "interjection", "bwakananginamo": "interjection", "anakngputa": "insult", "putangina": "interjection",
+    "tangina": "interjection", "punyeta": "interjection", "pakyu": "interjection", "gago": "insult", "ulol": "insult",
+    "tarantado": "insult", "kupal": "insult", "hinayupak": "insult",
+}
+# Words that are profanity only as an insult ("you dick", "such a prick"); otherwise a name, an
+# animal or an ordinary word (Dick Smith, a cock crowing, the cat, a pinprick).
+CONTEXT_WORDS = {"dick", "dicks", "cock", "cocks", "pusy", "pusies", "prick", "pricks"}
+MULTI = [  # multi-word forms joined before matching
+    (re.compile(r"(?i)\bpiss\s+off\b"), "interjection"),
+    (re.compile(r"(?i)\bson\s+of\s+an?\s+(?=\S)"), None),   # handled by the insult rule ("son of a bitch")
+    (re.compile(r"(?i)\banak\s+ng\s+puta\b"), "insult"),
+    (re.compile(r"(?i)\btang\s+ina\s+mo\b|\bina\s+mo\b"), "interjection"),
+]
+# Stronger than NOUN_BEFORE: what must come before dick/cock/pussy/prick for them to be insults.
+INSULT_BEFORE = re.compile(r"(?i)(?:\byou(?:'re|\s+are)?(?:\s+such)?(?:\s+an?)?|\bsuch\s+an?|\bwhat\s+an?|"
+                           r"\b(?:is|was|being|be|are|'s)\s+(?:such\s+)?an?|\ban?\s+(?:total|complete|real|absolute|"
+                           r"fucking|massive|huge|little|stupid))\s+(?:(?:total|complete|real|absolute|little|stupid|"
+                           r"fucking|massive|huge|big)\s+)?$")
 NOUN_BEFORE = re.compile(r"(?i)\b(?:a|an|the|you|such\s+a|such\s+an|this|that|what\s+a|what\s+an|total|complete|"
                          r"absolute|real|fucking|ang|si|mga|ng|kayong|ikaw\s+na)\s*$")
 SHIT_NOUN_BEFORE = re.compile(r"(?i)\b(?:is|was|the|this|that|such|of|total|complete|absolute|pure|more|same|no|"
@@ -63,15 +95,22 @@ def _matches(norm, strict=False):
     """(kind) for a normalized word, or None. * stands for missing letters. strict skips the loose
     "contains motherf" fallback, for words assembled from several pieces."""
     if "*" in norm:
-        candidates = ["fucking", "fuckin", "fucker", "fuck", "fucked", "shit", "shity", "bulshit", "bullshit", "bitch", "biches",
-                      "ashole", "asholes", "motherfucker", "dick", "dickhead", "bastard", "puta", "putangina", "gago"]
+        candidates = ["fucking", "fuckin", "fucker", "fuck", "fucked", "shit", "shity", "bullshit", "biches",
+                      "asholes"] + list(WORDS) + sorted(CONTEXT_WORDS)
         # A run of k stars hides about k letters ("m**********r" hides ten): allow k-1 to k+1.
         body = re.escape(norm).replace(r"\*", "*")
-        pat = re.compile("^" + re.sub(r"\*+", lambda m: f"[a-z]{{{max(1, len(m.group(0)) - 1)},{len(m.group(0)) + 2}}}", body) + "$")
+        # A long run may also hide spaces ("s************h" for "son of a bitch"), so it can stand
+        # for fewer letters than it has stars.
+        pat = re.compile("^" + re.sub(r"\*+", lambda m: f"[a-z]{{{max(1, len(m.group(0)) - len(m.group(0)) // 4 - 1)},"
+                                                          f"{len(m.group(0)) + 2}}}", body) + "$")
         for c in sorted(candidates, key=lambda c: abs(len(c) - len(norm))):   # f*** -> fuck, not fucking
             if pat.match(c):
                 return _matches(c)
         return None
+    if norm in WORDS:
+        return WORDS[norm]
+    if norm in CONTEXT_WORDS:
+        return "context"
     for pat, kind in ROOTS:
         if pat.match(norm):
             return kind
@@ -124,6 +163,10 @@ SPLIT_FIRST = {"mother", "motha", "mutha", "muther", "bul", "bull", "dip", "clus
 
 def _hit(raw, s, e, word, kind):
     before = re.sub(r"(?<=\w)[.\-_](?=\w)", "", raw[max(0, s - 25):s])     # "Y.o.u " reads as "You "
+    if kind == "context":
+        if not INSULT_BEFORE.search(before):
+            return None                      # "Dick Smith", "the cock crowed", "a pin prick": not an insult
+        kind = "insult"
     norm = normalize(word.replace(" ", ""))
     if kind == "insult":
         if NOUN_BEFORE.search(before):
@@ -143,7 +186,7 @@ def _hit(raw, s, e, word, kind):
     if to == "" and raw[e:e + 1] == "," and (s == 0 or re.search(r"[.!?\n]\s*$", raw[:s])):
         e += 1
     son = re.search(r"(?i)\bson\s+of\s+an?\s+$", before)
-    if son and kind == "insult":                            # "son of a bitch" is one insult
+    if son and kind == "insult" and to:                     # "son of a bitch" is one insult
         s, to = s - len(son.group(0)), _case(word, "jerk")
     the = re.search(r"(?i)\bthe\s+$", before)
     if to == "" and kind == "interjection" and the:      # "what the f u c k" -> "what"
@@ -151,9 +194,20 @@ def _hit(raw, s, e, word, kind):
     return (s, e, {"kind": "curse", "from": raw[s:e], "to": _case(word, to)})
 
 
+def _add(hits, taken, hit):
+    if hit is not None:
+        hits.append(hit)
+        taken.append((hit[0], hit[1]))
+
+
 def detect(raw):
     """(start, end, edit) for each profanity found."""
     hits, taken = [], []
+    for pat, kind in MULTI:                  # "piss off", "anak ng puta", "ina mo"
+        if kind is None:
+            continue
+        for m in pat.finditer(raw):
+            _add(hits, taken, _hit(raw, m.start(), m.end(), m.group(0), kind))
 
     def free(s, e):
         return not any(s < b and a < e for a, b in taken)
@@ -172,21 +226,18 @@ def detect(raw):
                 break
         if found:
             s0, e0, kind = found
-            hits.append(_hit(raw, s0, e0, raw[s0:e0], kind))
-            taken.append((s0, e0))
+            _add(hits, taken, _hit(raw, s0, e0, raw[s0:e0], kind))
             continue
         for part in re.finditer(r"\S+", m.group(0)):       # each space-separated piece on its own
             pk = _matches(normalize(re.sub(r"[.\-_]", "", part.group(0))))
             ps, pe = m.start() + part.start(), m.start() + part.end()
             if pk and free(ps, pe):
-                hits.append(_hit(raw, ps, pe, part.group(0), pk))
-                taken.append((ps, pe))
+                _add(hits, taken, _hit(raw, ps, pe, part.group(0), pk))
     for m in MASKED.finditer(raw):           # "f---", "sh--", "b----h"
         if free(m.start(), m.end()):
             kind = _matches(re.sub(r"[-_]", "*", m.group(0).lower()))
             if kind:
-                hits.append(_hit(raw, m.start(), m.end(), m.group(0), kind))
-                taken.append((m.start(), m.end()))
+                _add(hits, taken, _hit(raw, m.start(), m.end(), m.group(0), kind))
     toks = list(TOKEN.finditer(raw))
     for k in range(len(toks)):               # "mother fucker", "moth⏎erfucker", "mother⇥fucker", "bull shit"
         for size in (3, 2):
@@ -204,8 +255,7 @@ def detect(raw):
             kind = _matches(normalize(joined), strict=True)
             deliberate = any(re.search(r"[\n\t]", g) for g in gaps)   # a line break or tab mid-word
             if kind and (first in SPLIT_FIRST or len(normalize(joined)) >= 8 or (deliberate and len(normalize(joined)) >= 4)):
-                hits.append(_hit(raw, group[0].start(), group[-1].end(), joined, kind))
-                taken.append((group[0].start(), group[-1].end()))
+                _add(hits, taken, _hit(raw, group[0].start(), group[-1].end(), joined, kind))
                 break
     for m in TOKEN.finditer(raw):
         if not free(m.start(), m.end()):
@@ -219,5 +269,5 @@ def detect(raw):
         kind = _matches(norm)
         if not kind:
             continue
-        hits.append(_hit(raw, m.start(), m.end(), word, kind))
+        _add(hits, taken, _hit(raw, m.start(), m.end(), word, kind))
     return hits

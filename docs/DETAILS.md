@@ -115,9 +115,19 @@ characters and diacritics, and decodes HTML entities, simple tags, URL encoding 
 Unicode escapes (\x62, \u0062). A replacement that would cut through HTML tags takes the tags with
 it. Invisible characters are also removed from the output. `tools/obfuscation_bench.py` generates
 32 disguise techniques (fonts, lookalikes, invisible characters, separators, line breaks, masks,
-encodings, and combinations) for 7 profanity targets in two sentence shapes and 4 kinds of
-personal data: 516/516 caught, and 16/16 lookalike-but-innocent texts unchanged, with rules only
-and with the model. Encodings a human reader
+encodings, and combinations) for 14 profanity targets in two sentence shapes and 4 kinds of
+personal data: 964/964 caught with rules only and with the model. 22/22 lookalike-but-innocent
+texts stay unchanged with rules only; with the model, 21/22 (it still calls "Moby Dick" a person,
+the same weakness as with public figures).
+
+The curse list lives in one place (`WORDS` and `ROOTS` in `redact/profanity.py`), and every
+disguise technique applies to every word on it: English (the f-word family, shit, bitch, asshole,
+motherfucker, bastard, cunt, whore, slut, douchebag, jackass, wanker, twat, bollocks, arsehole...)
+and Filipino (putangina, tangina, gago, ulol, tarantado, punyeta, pakyu, kupal, kingina, inamo,
+pakshet, punyemas, bwakanangina, anak ng puta). Words that are also ordinary (dick, cock, pussy,
+prick) count only as insults ("you dick", "such a prick"), so "Dick Smith", "the cock crowed" and
+"a pin prick" stay. Mild words are kept on purpose (damn, goddamn, hell, crap, idiot, leche,
+bwisit). Slurs are not on the list yet. Encodings a human reader
 can't read either (Base64, ROT13, hex) are out of scope: they don't expose anyone to the reader.
 
 Profanity (`redact/profanity.py`) is matched after undoing disguises: joined words
