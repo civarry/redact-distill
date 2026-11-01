@@ -782,6 +782,41 @@ def t57_self_introduction_label_wins_over_model_wording():
     assert "my name is [name withheld]." in rep.text, rep.text
 
 
+# ---- Disguised and Filipino profanity ----
+@test
+def t58_disguised_profanity_caught_by_rules():
+    cases = {
+        "That motherfucker took my shift again.": "That jerk took my shift again.",
+        "This clusterfuck of a schedule is killing us.": "This mess of a schedule is killing us.",
+        "Stop the bulls**t and pay us.": "Stop the nonsense and pay us.",
+        "He is such an a**hole to the new hires.": "He is such a jerk to the new hires.",
+        "That's a fkin joke of a raise.": "That's a joke of a raise.",
+        "This is sh1t and everyone knows it.": "This is nonsense and everyone knows it.",
+        "Fuuuuck this place honestly.": "this place honestly.",
+        "f.u.c.k this and f-ing overtime": "this and overtime",
+        "Putangina, late na naman ang sweldo.": "late na naman ang sweldo.",
+        "Ang gago ng supervisor namin.": "Ang jerk ng supervisor namin.",
+        "THIS IS BULLSHIT.": "THIS IS NONSENSE.",
+    }
+    for doc, want in cases.items():
+        got = clean(NONE, doc).text
+        assert got == want, (doc, got)
+
+
+@test
+def t59_ordinary_and_mild_words_untouched():
+    doc = ("Please assess the class schedule and the cocktail budget. Shiitake mushrooms again. Our reputation is fine. "
+           "He is a faker, I did kung fu with a BS degree, damn it, what the hell, bobo naman. Lady Gaga sang. Hancock wrote it.")
+    rep = clean(Stub(lambda t, m: edits(("name", "Shiitake", "A coworker"), ("curse", "naman", ""), ("curse", "damn", ""))), doc)
+    assert rep.text == doc, rep.text
+
+
+@test
+def t60_profanity_rule_wins_over_a_name_misread():
+    rep = clean(Stub(lambda t, m: edits(("name", "Putangina", "Someone"))), "Putangina, late na naman ang sweldo.")
+    assert rep.text == "late na naman ang sweldo.", rep.text
+
+
 # Offsets: every edit's span text equals its "from"
 @test
 def t15_offsets_match_original_text():

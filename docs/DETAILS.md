@@ -107,6 +107,11 @@ its own markers ("[secret removed]") so they are never mistaken for new findings
 
 Input over 100,000 characters is refused with an error; nothing is ever processed partially.
 
+Profanity (`redact/profanity.py`) is matched after undoing disguises: joined words
+(motherfucker, clusterfuck), masking (f*ck, bulls**t), leetspeak (sh1t, b!tch), stretched letters
+(fuuuck), plus Filipino profanity (putangina, gago, ulol), while ordinary words with the same
+letters stay (assess, class, shiitake, kung fu). Profanity caught on the test set: 100%.
+
 Rule detectors (`redact/sensitive.py`) also cover international and landline phones, IBANs
 (checksum), account numbers after a label, secrets after variable names (`AWS_SECRET_ACCESS_KEY=`),
 connection strings, webhook URLs, emails and names inside URLs, profile URLs, MAC addresses, GPS

@@ -186,6 +186,10 @@ paralegal secretary assistant executive ceo cto cfo coo vp founder principal dea
 librarian janitor cleaner porter hr security friend relative""".split())
 NEUTRAL = set("""a an the my our your his her their they them he she him it one another other others same new
 former senior junior""".split())
+# Mild words and Filipino particles the model sometimes marks as curses; GUIDELINES.md keeps them.
+NOT_PROFANITY = set("""damn dammit hell crap crappy sucks suck idiot idiots stupid dumb useless ridiculous freaking frigging
+heck jeez bwisit leche bobo boba pucha lintik hay naku grabe talaga naman lang din daw pa na ano kasi sana yung ung
+nga""".split())
 CALLED = re.compile(r"(?i)\b(?:product|app|application|tool|software|system|platform|brand|model|feature|"
                     r"service|bot|device|plan|module)\s+(?:is\s+|was\s+)?(?:called|named)\s+$")
 PRONOUNS = {"he", "she", "him", "her", "his", "hers", "they", "them", "their", "theirs", "i", "me", "my", "we",
@@ -231,6 +235,12 @@ def sanity(raw, s, e, ed):
         return None, "a numbered work item (sprint, release, build) is not personal"
     if ed["kind"] in ("detail", "place") and BARE_TIME.match(frm):
         return None, "an ordinary time reference (a quarter, a time of day, '3 weeks ago') is not identifying"
+    if ed["kind"] == "curse" and frm.lower().strip(".,!?") in NOT_PROFANITY:
+        return None, f"'{frm}' is not strong profanity; the guidelines keep it"
+    if ed["kind"] == "name" and len(frm.split()) == 1:
+        from .profanity import PROTECTED
+        if PROTECTED.match(frm.lower()):
+            return None, f"'{frm}' is an ordinary word, not a name"
     if ed["kind"] == "name" and CALLED.search(raw[max(0, s - 45):s]):
         return None, f"'{frm}' is the name of a product or tool, not a person"
     if ed["kind"] == "name" and frm.lower() in PRONOUNS:

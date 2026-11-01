@@ -36,8 +36,9 @@ memory. It also passed 45 of 48 test cases written independently by ChatGPT.
    feedback messages, written and checked by Claude.
 2. **The model never rewrites text.** It only lists what to replace, and code makes the
    changes, so nothing the writer didn't need changed can be altered.
-3. **Fixed rules back it up.** Emails, phone numbers, card numbers, passwords and ID numbers
-   are caught by rules, not left to the model.
+3. **Fixed rules back it up.** Emails, phone numbers, card numbers, passwords, ID numbers and
+   profanity (including disguised forms like "f*ck", "sh1t", "motherfucker" and Filipino
+   profanity) are caught by rules, not left to the model.
 4. **Nothing is sent unchecked.** Long text is split into parts, every part is checked, and
    anything that couldn't be fully cleaned is flagged instead of passed through.
 

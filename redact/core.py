@@ -8,7 +8,8 @@ mechanical, so text outside the edited spans can't change: the model never gets 
 import re
 
 KINDS = ("name", "place", "detail", "curse", "contact")
-CURSE_SWAPS = {"", "nonsense", "messed up", "bad", "angry", "terrible", "really", "very"}
+CURSE_SWAPS = {"", "nonsense", "messed up", "bad", "angry", "terrible", "really", "very", "jerk", "jerks",
+               "a jerk", "mess"}
 CONTACT_SWAPS = {"[email removed]", "[phone removed]", "[ID removed]"}
 # Only the rule net produces these; the model is never trained to.
 RULE_SWAPS = {"[card removed]", "[secret removed]", "[IP removed]", "[address removed]", "[username removed]",
@@ -187,16 +188,12 @@ def merge_contacts(raw, edits):
     return [ed for _, ed in items]
 
 
-# Profanity net: only forms with one safe replacement that keeps the sentence readable. Others
-# ("asshole", "bitch") depend on grammar, so they stay with the model.
+# Profanity net. Multi-word forms here; single words, including joined, masked, leetspeak and
+# Filipino profanity, in redact/profanity.py.
 CURSE_PATTERNS = [
     (re.compile(r"\bthe fuck\b", re.I), ""),
     (re.compile(r"\bfucked up\b", re.I), "messed up"),
-    (re.compile(r"\bbullshit\b", re.I), "nonsense"),
-    (re.compile(r"\b(?:fucking|effing|f\*+(?:ing|in)?)\b", re.I), ""),
-    (re.compile(r"\bshitty\b", re.I), "bad"),
     (re.compile(r"\bpissed(?: off)?\b", re.I), "angry"),
-    (re.compile(r"\b(?:wtf|stfu)\b", re.I), ""),
 ]
 
 
@@ -210,6 +207,9 @@ def regex_curses(raw):
             else:
                 to_cased = to
             hits.append((m.start(), m.end(), {"kind": "curse", "from": word, "to": to_cased}))
+    from .profanity import detect
+    taken = [(a, b) for a, b, _ in hits]
+    hits += [h for h in detect(raw) if not any(h[0] < b and a < h[1] for a, b in taken)]
     return hits
 
 
@@ -288,6 +288,10 @@ def merge_rules_at(raw, items, policy=None):
             ed = {k: v for k, v in ed.items() if k != "override_only"}
         if not touching:
             items.append(((s, e), ed))
+            continue
+        if ed["kind"] == "curse" and all(it[1].get("kind") == "name" for it in touching):
+            # The model read a curse as a name ("Putangina" -> "Someone"): the profanity rule wins.
+            items = [it for it in items if it not in touching] + [((s, e), ed)]
             continue
         if len(touching) == 1:
             (ms, me), med = touching[0]

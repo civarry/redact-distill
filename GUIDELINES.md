@@ -81,7 +81,11 @@ shit, bitch, asshole, bullshit, dick, piss/pissed, bastard, wtf, stfu, f***, sh*
 
 - Delete it: `this is [[curse:fucking|]] ridiculous`, `[[curse:WTF|]] is this schedule`.
 - Only when deleting would break the sentence, swap in one of these exact replacements:
-  `nonsense`, `messed up`, `bad`, `angry`, `terrible`, `really`, `very`.
+  `nonsense`, `messed up`, `bad`, `angry`, `terrible`, `really`, `very`, `jerk`, `jerks`, `mess`.
+  An insult used as a noun becomes `jerk`: `such an [[curse:asshole|a jerk]]` (the article joins the mark).
+- Disguised forms count: joined (motherfucker, clusterfuck, dipshit), masked (f*ck, bulls**t),
+  leetspeak (sh1t, b!tch), stretched (fuuuck). So does Filipino profanity: putangina, tangina, gago,
+  ulol, tarantado, punyeta, pakyu, kupal. Mild Filipino words stay: bwisit, leche, bobo, pucha.
   `this is [[curse:bullshit|nonsense]]`, `the system is [[curse:fucked up|messed up]]`,
   `I am so [[curse:pissed|angry]]`, `this [[curse:shitty|bad]] chair`.
 - Do NOT mark mild words, which carry the writer's opinion: damn, hell, crap, sucks, idiot,
