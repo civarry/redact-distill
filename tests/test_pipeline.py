@@ -775,6 +775,13 @@ def t56_product_named_like_a_person_is_not_blocked():
     assert rep.text == doc and not rep.validation["direct"], (rep.text, rep.validation["direct"])
 
 
+@test
+def t57_self_introduction_label_wins_over_model_wording():
+    doc = "Hi, my name is Daniel Reyes. Since Ramon became area manager he only favors his friends."
+    rep = clean(Stub(lambda t, m: edits(("name", "Daniel Reyes", "someone"), ("name", "Ramon", "a coworker"))), doc)
+    assert "my name is [name withheld]." in rep.text, rep.text
+
+
 # Offsets: every edit's span text equals its "from"
 @test
 def t15_offsets_match_original_text():

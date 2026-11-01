@@ -18,7 +18,7 @@ RULE_SWAPS = {"[card removed]", "[secret removed]", "[IP removed]", "[address re
 # version", a customer's home address as "our office"), so the rule's marker replaces any model
 # edit around them.
 RULE_PRIORITY = {"[secret removed]", "[username removed]", "[birth date removed]", "[address removed]",
-                 "[salary removed]", "[account removed]", "[age removed]"}
+                 "[salary removed]", "[account removed]", "[age removed]", "[name withheld]"}
 MAX_TO_WORDS = {"name": 4, "place": 4, "detail": 8, "curse": 2, "contact": 2}
 
 CALENDAR = set("""January February March April May June July August September October November December
