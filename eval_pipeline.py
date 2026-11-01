@@ -20,9 +20,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--adapter", default=str(ROOT / "adapters_best"))
     ap.add_argument("--out", default=str(ROOT / "results" / "pipeline-test.jsonl"))
+    ap.add_argument("--merged", help="a merged model directory (then --adapter is ignored)")
     a = ap.parse_args()
     rows = [json.loads(l) for l in open(ROOT / "data" / "clean" / "test.jsonl")]
-    model = Qwen(a.adapter)
+    model = Qwen(None, model=a.merged) if a.merged else Qwen(a.adapter)
     model("warm up")
     unchecked = 0
     with open(a.out, "w") as fh:

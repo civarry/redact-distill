@@ -21,11 +21,12 @@ class Qwen:
     """Greedy decoding. max_tokens defaults to 600: the trained model's longest reply on the test
     set was 171 tokens for a whole complaint (median 60), so 600 leaves room without waste."""
 
-    def __init__(self, adapter=None, max_tokens=600):
+    def __init__(self, adapter=None, max_tokens=600, model=QWEN):
+        """model: a base model plus adapter, or a merged model directory with adapter=None."""
         from mlx_lm import load, stream_generate
         from mlx_lm.sample_utils import make_sampler
         self.stream, self.sampler, self.max_tokens = stream_generate, make_sampler(temp=0.0), max_tokens
-        self.model, self.tok = load(QWEN, adapter_path=adapter)
+        self.model, self.tok = load(model, adapter_path=adapter)
 
     def run(self, raw, max_tokens=None):
         """Returns (reply text, finish reason): "stop" when the model finished, "length" when it

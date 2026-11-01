@@ -4,6 +4,7 @@ __pycache__/
 logs/
 adapters/
 adapters_round1_run/
+models/
 .env
 *.log
 .DS_Store
