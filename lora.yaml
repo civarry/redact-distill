@@ -7,12 +7,12 @@ adapter_path: adapters
 mask_prompt: true          # graded only on the edit list, not on copying the prompt
 num_layers: 16
 batch_size: 4
-iters: 750                 # about 3 passes over the 949 training examples
+iters: 960                 # about 3 passes over the ~1,280 training examples (round 1 + round 2)
 learning_rate: 1.0e-4
 steps_per_report: 25
-steps_per_eval: 150
+steps_per_eval: 120
 val_batches: 13
-save_every: 150
+save_every: 120
 max_seq_length: 1024
 grad_checkpoint: true
 seed: 7

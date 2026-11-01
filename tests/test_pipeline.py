@@ -712,6 +712,69 @@ def t49_numbered_work_items_kept():
     assert rep.text == doc, rep.text
 
 
+@test
+def t50_writer_self_introduction():
+    rep = clean(NONE, "Hi, my name is Daniel Reyes and I work the night shift. Ako si jomar from receiving.")
+    assert "Daniel" not in rep.text and "jomar" not in rep.text, rep.text
+    assert "my name is [name withheld] and I work the night shift" in rep.text, rep.text
+    from redact.core import parse
+    raw, eds = parse("my name is [[name:Daniel Reyes|[name withheld]]] ok")
+    assert eds[0]["to"] == "[name withheld]"
+
+
+@test
+def t51_never_identifying_time_references_kept():
+    doc = "Back in Q2 the pay was nine days late, at 11PM on day 2. I told her this in March."
+    rep = clean(Stub(lambda t, m: edits(("detail", "in Q2", "earlier"), ("detail", "nine days late", "late"),
+                                        ("detail", "11PM", "night"), ("detail", "day 2", "early"),
+                                        ("detail", "in March", "recently"))), doc)
+    assert rep.text == "Back in Q2 the pay was nine days late, at 11PM on day 2. I told her this recently.", rep.text
+
+
+@test
+def t52_pronoun_edits_dropped_and_request_codes_removed():
+    doc = "She has been helping me all month when it wasnt even her job. My leave request LV-80214 was ignored."
+    rep = clean(Stub(lambda t, m: edits(("name", "her", "someone"))), doc)
+    assert "even her job" in rep.text and "LV-80214" not in rep.text, rep.text
+
+
+@test
+def t53_protected_value_inside_big_model_edit_is_narrowed():
+    doc = "I'm 26 and I was passed over for promotion after asking for reasonable accommodations."
+    big = "26 and I was passed over for promotion after asking for reasonable accommodations"
+    rep = clean(Stub(lambda t, m: edits(("detail", big, "young"))), doc)
+    assert rep.text == "I'm [age removed] and I was passed over for promotion after asking for reasonable accommodations.", rep.text
+
+
+@test
+def t54_registry_does_not_spread_a_name_onto_a_product():
+    doc = ("The product we bought is called Grace and the whole team uses it every day for scheduling work.\n\n"
+           "The error appears in the Grace period configuration screen after saving.")
+    calls = {"n": 0}
+
+    def ans(t, m):
+        calls["n"] += 1
+        return edits(("name", "Grace", "someone")) if calls["n"] == 1 else '{"edits": []}'
+    rep = clean(Stub(ans), doc)
+    assert "Grace period configuration screen" in rep.text, rep.text
+
+
+@test
+def t55_ph_government_ids_and_software_versions():
+    rep = clean(NONE, "TIN 123-456-789-000, SSS 34-5678901-2, PhilHealth 12-345678901-2, Pag-IBIG 1234-5678-9012.")
+    assert not re.search(r"\d{3}", rep.text), rep.text
+    doc = "Using Chrome 129 on Windows 11 with Python 3.12."
+    rep = clean(Stub(lambda t, m: edits(("detail", "Chrome 129", "a browser"), ("detail", "Windows 11", "an OS"))), doc)
+    assert rep.text == doc, rep.text
+
+
+@test
+def t56_product_named_like_a_person_is_not_blocked():
+    doc = "The product is called Grace, and the error appears in the Grace period configuration screen."
+    rep = clean(Stub(lambda t, m: edits(("name", "Grace", "someone"))), doc)
+    assert rep.text == doc and not rep.validation["direct"], (rep.text, rep.validation["direct"])
+
+
 # Offsets: every edit's span text equals its "from"
 @test
 def t15_offsets_match_original_text():

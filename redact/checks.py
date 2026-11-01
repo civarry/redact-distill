@@ -16,7 +16,7 @@ Passing these checks does not mean the text is anonymous. They only catch what t
 import re
 
 from .core import rule_hits
-from .entities import EVERYDAY
+from .entities import EVERYDAY, PRODUCT_WORDS
 from .policy import Policy
 from .sensitive import MONEY, PAY_WORDS
 
@@ -129,6 +129,9 @@ def registry_residue(clean, registry):
         if len(text) < 3:
             continue
         for s, e in _found(clean, text):
+            nxt = re.match(r"\s+([A-Za-z]+)", clean[e:])
+            if nxt and nxt.group(1).lower() in PRODUCT_WORDS:
+                continue                    # "Grace period": the registry skipped it on purpose
             out.append({"category": "direct PII", "text": text, "start": s, "end": e, "entity_id": eid,
                         "message": f"{eid} still appears"})
     uniq, seen = [], set()

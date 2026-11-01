@@ -169,6 +169,12 @@ def _iban_ok(s):
 LABELED_ID = re.compile(r"(?i)\b(?:employee|staff|member|badge|customer|client|patient|student|account|policy|"
                         r"case|reference|ref)\s+(?:id|no\.?|number|#|code)\s*(?:is|:)?\s*"
                         r"(?P<v>[A-Z0-9][A-Z0-9-]{3,}[A-Z0-9])\b")
+# Philippine government numbers have fixed shapes: TIN, SSS, PhilHealth, Pag-IBIG (HDMF), UMID.
+PH_GOV_ID = re.compile(r"(?<![\d-])(?:\d{3}-\d{3}-\d{3}(?:-\d{3,5})?|\d{2}-\d{7}-\d|\d{2}-\d{9}-\d|\d{4}-\d{4}-\d{4}"
+                       r"|CRN-\d{4}-\d{7}-\d)(?![\d-])")
+CODE_AFTER_LABEL = re.compile(r"(?i:\b(?:request|ticket|claim|case|order|form|reference|ref|application|"
+                              r"booking|reservation|invoice)\s*(?:id|no\.?|number|#)?\s*(?::|is)?\s*)"
+                              r"(?P<v>[A-Z]{1,4}-\d{3,}[A-Z0-9-]*|[A-Z]{2,4}\d{4,})\b")
 OBFUSCATED_EMAIL = re.compile(r"(?i)\b(?P<v>[a-z0-9._-]+(?:\s+dot\s+[a-z0-9_-]+)*\s*(?:\(at\)|\[at\]|\sat\s)\s*"
                               r"[a-z0-9-]+(?:\s*(?:\(dot\)|\[dot\]|\sdot\s)\s*[a-z]{2,})+)\b")
 
@@ -190,6 +196,10 @@ def more_contacts(raw):
     for m in LABELED_ID.finditer(raw):
         if re.search(r"\d", m.group("v")):
             hits.append((m.start("v"), m.end("v"), {"kind": "contact", "from": m.group("v"), "to": "[ID removed]"}))
+    for m in PH_GOV_ID.finditer(raw):           # TIN 123-456-789-000, SSS 34-5678901-2
+        hits.append((m.start(), m.end(), {"kind": "contact", "from": m.group(0), "to": "[ID removed]"}))
+    for m in CODE_AFTER_LABEL.finditer(raw):    # "request LV-80214", "ticket TK88213"
+        hits.append((m.start("v"), m.end("v"), {"kind": "contact", "from": m.group("v"), "to": "[ID removed]"}))
     for m in OBFUSCATED_EMAIL.finditer(raw):    # "ana at example dot com"
         hits.append((m.start("v"), m.end("v"), {"kind": "contact", "from": m.group("v"), "to": "[email removed]"}))
     for m in ACCOUNT_LABEL.finditer(raw):
@@ -227,6 +237,8 @@ WEBHOOK = re.compile(r"https?://(?:hooks\.slack\.com/(?:services|workflows)/[A-Z
                      r"|[\w.-]+\.webhook\.office\.com/[\w/@.-]+)")
 GREETING = re.compile(r"(?:^|(?<=[\n.!?]\s)|(?<=\n))(?:Hi|Hello|Hey|Dear|Good (?:morning|afternoon|evening)),?\s+"
                       r"(?P<v>[A-Z][a-z'’-]{2,})\b")
+SELF_NAME = re.compile(r"(?i:\bmy name(?:'s| is)|\bako si|\bpangalan ko(?: ay)?|\bname:)\s+"
+                       r"(?P<v>(?:[A-Z][a-z'’-]+|[a-z]{3,})(?:\s+(?:[A-Z][a-z'’-]+|dela|de|del|van|von)){0,3})")
 NOT_GREETED = {"Team", "All", "Everyone", "There", "Guys", "Folks", "Support", "Sir", "Madam", "Maam", "Hr", "Admin", "Again"}
 
 
@@ -262,6 +274,10 @@ def confident_names(raw):
         if m.group("v").split()[0].lower() in NOT_NAME:
             continue
         hits.append((m.start("v"), m.end("v"), {"kind": "name", "from": m.group("v"), "to": "", "rule": "role"}))
+    for m in SELF_NAME.finditer(raw):         # "my name is Daniel Reyes", "ako si jomar"
+        if m.group("v").split()[0].lower() not in NOT_NAME:
+            hits.append((m.start("v"), m.end("v"), {"kind": "name", "from": m.group("v"), "to": "[name withheld]",
+                                                     "rule": "self"}))
     for m in GREETING.finditer(raw):          # "Hi Sam," "Dear Ana"
         if m.group("v") not in NOT_GREETED and m.group("v").lower() not in NOT_NAME:
             hits.append((m.start("v"), m.end("v"), {"kind": "name", "from": m.group("v"), "to": "", "rule": "greeting"}))

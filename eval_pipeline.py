@@ -2,6 +2,7 @@
 so score.py can compare it with the bare model:
 
     python eval_pipeline.py && python score.py --net none results/pipeline-test.jsonl
+    python eval_pipeline.py --adapter adapters_round2_best --out results/pipeline-test-round2.jsonl
 """
 
 import json
@@ -15,11 +16,16 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--adapter", default=str(ROOT / "adapters_best"))
+    ap.add_argument("--out", default=str(ROOT / "results" / "pipeline-test.jsonl"))
+    a = ap.parse_args()
     rows = [json.loads(l) for l in open(ROOT / "data" / "clean" / "test.jsonl")]
-    model = Qwen(str(ROOT / "adapters_best"))
+    model = Qwen(a.adapter)
     model("warm up")
     unchecked = 0
-    with open(ROOT / "results" / "pipeline-test.jsonl", "w") as fh:
+    with open(a.out, "w") as fh:
         for r in rows:
             t = time.perf_counter()
             rep = clean(model, r["raw"])

@@ -50,5 +50,49 @@
   "sec_total": 76.2,
   "peak_memory_mb": 1248,
   "unchecked_chunks": 0
+ },
+ "v2-round1": {
+  "caught_pct": 89.1,
+  "leaked": 60,
+  "spans": 548,
+  "over_edits": 20,
+  "model_calls": 272,
+  "sec_per_doc_median": 2.61,
+  "sec_total": 100.9,
+  "peak_memory_mb": 1178,
+  "unchecked_chunks": 0
+ },
+ "v2-round2": {
+  "caught_pct": 90.7,
+  "leaked": 51,
+  "spans": 548,
+  "over_edits": 29,
+  "model_calls": 270,
+  "sec_per_doc_median": 2.49,
+  "sec_total": 100.2,
+  "peak_memory_mb": 1178,
+  "unchecked_chunks": 0
+ },
+ "v2-runon-round1": {
+  "caught_pct": 78.8,
+  "leaked": 116,
+  "spans": 548,
+  "over_edits": 16,
+  "model_calls": 133,
+  "sec_per_doc_median": 1.91,
+  "sec_total": 77.1,
+  "peak_memory_mb": 1248,
+  "unchecked_chunks": 0
+ },
+ "v2-runon-round2": {
+  "caught_pct": 84.3,
+  "leaked": 86,
+  "spans": 548,
+  "over_edits": 26,
+  "model_calls": 135,
+  "sec_per_doc_median": 1.96,
+  "sec_total": 78.2,
+  "peak_memory_mb": 1248,
+  "unchecked_chunks": 0
  }
 }

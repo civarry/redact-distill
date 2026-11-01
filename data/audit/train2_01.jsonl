@@ -1,0 +1,50 @@
+{"id": "train2-01-00", "verdict": "ok"}
+{"id": "train2-01-01", "verdict": "ok"}
+{"id": "train2-01-02", "verdict": "ok"}
+{"id": "train2-01-03", "verdict": "ok"}
+{"id": "train2-01-04", "verdict": "ok"}
+{"id": "train2-01-05", "verdict": "ok"}
+{"id": "train2-01-06", "verdict": "ok"}
+{"id": "train2-01-07", "verdict": "fix", "marked": "After [[detail:eleven years|many years]] on the [[place:Antipolo|]] fiber crew, I suggest that dispatcher [[name:Hassan Ali|]] stop reassigning jobs after 4pm, because ticket [[detail:TKT-88213|]] was fixed twice, once by [[name:Edgar|a coworker]] and once by [[name:Fe|another coworker]]. It would help to follow what Steve Jobs said about keeping things simple, since a Huawei ONT on firmware V2.1 does not need two visits.", "why": "invented role technician"}
+{"id": "train2-01-08", "verdict": "ok"}
+{"id": "train2-01-09", "verdict": "fix", "marked": "sooo big thanks to [[name:Hamid|a fellow rider]] for lending me his powerbank when my phone died in [[place:Quezon City|the city]] and i was stuck there lol, im [[detail:52|in my fifties]] and he still carried my bag up 4 floors, call him at [[contact:0917 555 0142|[phone removed]]] if u need a rider thats not a jerk, my rider id is [[contact:RDR-20931|[ID removed]]] and ive been riding [[detail:since 2019|for years]] and never saw smn like him", "why": "dangling \"in\""}
+{"id": "train2-01-10", "verdict": "fix", "marked": "To whom it may concern: I joined as a rider with no training whatsoever, only a link to a video. I am grateful that [[name:Ma'am Gina|a coworker]] personally walked me through the app and the pickup process [[place:at Eastwood|]], since otherwise I would have been as lost as a tourist reading Rizal for the first time. I respectfully ask that orientation be made official.\n\nRespectfully,\n[[name:Edwin Tolentino|]]", "why": "dangling \"at\""}
+{"id": "train2-01-11", "verdict": "ok"}
+{"id": "train2-01-12", "verdict": "ok"}
+{"id": "train2-01-13", "verdict": "ok"}
+{"id": "train2-01-14", "verdict": "ok"}
+{"id": "train2-01-15", "verdict": "ok"}
+{"id": "train2-01-16", "verdict": "fix", "marked": "I have taught at [[place:Mabini National High School|our school]] for [[detail:twelve years|many years]] and my salary has come late for the third month in a row. When I asked the cashier [[name:Gloria|]], she said the payroll file from the Division Office had not been signed, and our principal [[name:Mr. Hernandez|]] told her it was \"being processed\" since [[detail:October 15|recently]]. In the meantime I am borrowing for jeepney fare and groceries. Rizal said the youth is the hope of the nation, but the hope is hard to keep up when the teachers cannot pay rent. I am not angry, just tired of asking.", "why": "stray \"Mr.\" and no-op mark"}
+{"id": "train2-01-17", "verdict": "fix", "marked": "rn our boss [[name:Hector Salazar|]] screamed at me infront of the whole [[place:3rd floor|office]] and called me a [[curse:fucking|terrible]] idiot, [[curse:wtf|]] is wrong w him, im [[detail:23|still young]] and even [[name:Ate Gina|a coworker]] cried for me", "why": "a idiot grammar"}
+{"id": "train2-01-18", "verdict": "fix", "marked": "Hello. I want to complain about salary. For the third time this year my pay come late, this time by 9 days. Our company always say \"we are like a family\", but my landlord is not family and he do not accept excuses. I am in [[detail:the Payments Squad|a team]] and we build the system for sending money to other people, how funny that our own money cannot be send on time.\n\nFinance say it is because of the bank. I am here already [[detail:five years|many years]] and every time same story. Even Elon Musk would not answer these kind of reply if his people not paid, I think. Some of my teammates take loan to pay their rent. Not good, not fair.\n\nI just want the HR to give one clear date every month and follow it. If that is too hard then say it clearly and we will decide what to do.", "why": "invented backend team"}
+{"id": "train2-01-19", "verdict": "ok"}
+{"id": "train2-01-20", "verdict": "ok"}
+{"id": "train2-01-21", "verdict": "ok"}
+{"id": "train2-01-22", "verdict": "fix", "marked": "Facilities complaint, [[place:6th floor|our floor]] restrooms:\n- no toilet paper in the men's room three days in a row\n- the sink on the left has been leaking since the beginning of the quarter\n- the hand dryer is out of order, paper towels run out by noon\n\nI have been here [[detail:8 years|a long time]] and I have reported this to the [[detail:QA team lead|team lead]] and to facilities twice. I also sent a message to [[contact:facilities.helpdesk@brightlayer.io|[email removed]]] and received an automatic reply.\n\nThe break room and the parking lot are fine. It is only these restrooms. Our team is [[detail:the only QA team on the floor|a team on the floor]], so everyone knows who is complaining, but I would like it fixed.\n\nPlease assign someone to check the restrooms twice a day. That is all.", "why": "QA still named"}
+{"id": "train2-01-23", "verdict": "ok"}
+{"id": "train2-01-24", "verdict": "ok"}
+{"id": "train2-01-25", "verdict": "ok"}
+{"id": "train2-01-26", "verdict": "fix", "marked": "thanks to supervisor [[name:Sir Gregorio|]] for checking our rounds on the Samsung tablet, NO ONE ELSE DOES THAT. BUT PLEASE STOP CALLING EVERY 10 MINUTES. After [[detail:7 years|many years]] [[place:at Gate 3|here]] I know my route. Will we get the new Grab shuttle schedule? Jackie Chan could not do rounds this fast.", "why": "dangling \"at\""}
+{"id": "train2-01-27", "verdict": "fix", "marked": "so a customer threw the bill at me and called me stupid because we ran out of the large fries, i said sorry sir and he kept going, so i told [[name:ate joy|a coworker]] and she said just ignore him, manager [[name:kuya marco|]] came out only after like 5 mins, i dont wanna mark this as normal because its not, and honestly i will not stay if every day is like this, max patience is already gone, [[name:rose|another coworker]] from the drive thru also cried yesterday", "why": "missed name rose"}
+{"id": "train2-01-28", "verdict": "ok"}
+{"id": "train2-01-29", "verdict": "fix", "marked": "- adjusters must send a status update to the team leader every 30 minutes, even when nothing changed\n- the claims at our [[place:Cebu|]] branch now need two approvals when the amount is below 5k\n- we had a mandatory call at 7am [[place:in Eton Centris|]] when most of us live far\n- every desk is checked for open files at 5:30pm sharp\nI am fine with accountability but this is a lot, I cant even think properly with someone watching my screen.", "why": "dangling \"in\""}
+{"id": "train2-01-30", "verdict": "ok"}
+{"id": "train2-01-31", "verdict": "ok"}
+{"id": "train2-01-32", "verdict": "ok"}
+{"id": "train2-01-33", "verdict": "ok"}
+{"id": "train2-01-34", "verdict": "ok"}
+{"id": "train2-01-35", "verdict": "ok"}
+{"id": "train2-01-36", "verdict": "ok"}
+{"id": "train2-01-37", "verdict": "ok"}
+{"id": "train2-01-38", "verdict": "ok"}
+{"id": "train2-01-39", "verdict": "fix", "marked": "- thanks for finally fixing the Dentsply Sirona chair at the [[place:Alabang|]] branch, it took only 2 weeks\n- the x-ray [[place:at Ayala Malls Vertis|]] is still broken, patients are being sent away\n- we use Slack to report problems but nobody answers, please check it\nOverall happy that something moved, hope the rest follows.", "why": "dangling \"at\""}
+{"id": "train2-01-40", "verdict": "fix", "marked": "this is [[name:Hira|a staff member]] on [[place:Ward 4B|my ward]]. [[name:Dr. Okonkwo|The doctor]] presented my fall prevention checklist at the meeting as his own. Florence Nightingale would be ashamed. I said nothing. Tired.", "why": "invented role nurse"}
+{"id": "train2-01-41", "verdict": "ok"}
+{"id": "train2-01-42", "verdict": "ok"}
+{"id": "train2-01-43", "verdict": "ok"}
+{"id": "train2-01-44", "verdict": "fix", "marked": "Hello management. I want to ask about the new membership policy, because last month it was \"no freeze after 6 months\", then it become \"freeze with fee\", and now the front desk say \"depends on the manager\". Every member ask me and I don't know what to tell, I just smile like Arnold Schwarzenegger and say \"I'll be back\" which maybe is the real policy.\n\nAlso the trainers need to use the new app to check in people, but the app is down every Saturday morning. Then we do it by paper, then somebody say paper is not allowed. So what we do? Stand there?\n\n[[name:Coach Edison|the coach]] told us last week that we will get a written memo. We still waiting. Maybe the memo is also on freeze.\n\nRegards, [[name:Hemant Joshi|]]", "why": "title Coach left outside mark"}
+{"id": "train2-01-45", "verdict": "ok"}
+{"id": "train2-01-46", "verdict": "ok"}
+{"id": "train2-01-47", "verdict": "ok"}
+{"id": "train2-01-48", "verdict": "ok"}
+{"id": "train2-01-49", "verdict": "ok"}

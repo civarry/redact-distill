@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 logs/
 adapters/
+adapters_round1_run/
 .env
 *.log
 .DS_Store

@@ -89,11 +89,13 @@ def main():
     p.add_argument("methods", nargs="+", choices=list(METHODS))
     p.add_argument("--docs", type=int, default=40)
     p.add_argument("--runon", action="store_true", help="strip sentence ends and paragraph breaks")
+    p.add_argument("--adapter", default=str(ROOT / "adapters_best"))
+    p.add_argument("--tag", default="", help="suffix for the result name, e.g. -round2")
     a = p.parse_args()
     docs = build_docs(a.docs, runon=a.runon)
     words = [len(d["text"].split()) for d in docs]
     print(f"{len(docs)} documents, words per document: median {statistics.median(words):.0f}, max {max(words)}")
-    base = Qwen(str(ROOT / "adapters_best"))
+    base = Qwen(a.adapter)
     base("warm up")
     out = {}
     for name in a.methods:
@@ -118,8 +120,8 @@ def main():
         }
         if name == "v2":
             res["unchecked_chunks"] = sum(i.get("unchecked", 0) for i in extra)
-        out[name + ("-runon" if a.runon else "")] = res
-        print(name + ("-runon" if a.runon else ""), json.dumps(res))
+        out[name + ("-runon" if a.runon else "") + a.tag] = res
+        print(name + ("-runon" if a.runon else "") + a.tag, json.dumps(res))
     path = ROOT / "results" / "bench.json"
     prev = json.loads(path.read_text()) if path.exists() else {}
     prev.update(out)

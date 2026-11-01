@@ -38,6 +38,9 @@ patients. Includes surnames, initials used as names ("JR"), and handles ("@mike.
 - Keep the same replacement for the same person throughout one complaint, unless grammar
   needs a pronoun.
 - Keep the writer's grammar: a name at the start of a sentence gets a capitalized replacement.
+- The writer's own name in a self-introduction ("my name is Daniel Reyes", "ako si jomar", "this
+  is Bea from billing") becomes `[name withheld]`: `my name is [[name:Daniel Reyes|[name withheld]]]`.
+  Deleting it would leave "my name is and"; "someone" would read as if the writer were unsure.
 - Read the sentence after the edit. If deleting the name leaves a stray word ("put me through to
   agent Jun who" -> "to agent who"), mark the whole phrase instead: `[[name:agent Jun|an agent]]`.
   Titles go inside the mark too: `[[name:Ma'am Liza|she]]`, `[[name:Dr. Okafor|the doctor]]`.

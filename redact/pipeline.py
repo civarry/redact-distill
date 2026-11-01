@@ -186,6 +186,10 @@ paralegal secretary assistant executive ceo cto cfo coo vp founder principal dea
 librarian janitor cleaner porter hr security friend relative""".split())
 NEUTRAL = set("""a an the my our your his her their they them he she him it one another other others same new
 former senior junior""".split())
+CALLED = re.compile(r"(?i)\b(?:product|app|application|tool|software|system|platform|brand|model|feature|"
+                    r"service|bot|device|plan|module)\s+(?:is\s+|was\s+)?(?:called|named)\s+$")
+PRONOUNS = {"he", "she", "him", "her", "his", "hers", "they", "them", "their", "theirs", "i", "me", "my", "we",
+            "us", "our", "you", "your", "it"}
 VERB_AFTER = {"the", "a", "an", "you", "we", "it", "this", "that", "there", "my", "our", "your", "i", "me", "us"}
 PRODUCT_NOUNS = set("""theme banner notice page button plan package edition mode color colour collection sale promo
 feature template app menu tab screen setting settings option period widget tier bundle""".split())
@@ -194,6 +198,17 @@ VERSION = re.compile(r"(?i)^(?:[A-Za-z][\w.+-]*\s+)?(?:(?:version|ver|v)\.?\s*)?
                      r"|^0x[0-9a-f]+$")
 WORK_ITEM = re.compile(r"(?i)^(?:the\s+|our\s+)?(?:sprint|release|build|phase|milestone|iteration|epic|"
                        r"version|patch|quarter|q[1-4]|fy)\s*-?\s*\d{1,4}$")
+MONTHS = (r"(?:january|february|march|april|may|june|july|august|september|october|november|december|"
+          r"jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?")
+# Months stay with the model: "told her in March" or "since my operation in August" can date an
+# event that identifies the writer. These never do:
+BARE_TIME = re.compile(r"(?i)^(?:(?:in|during|by|last|next|this)\s+)?q[1-4]$"
+                       r"|^(?:on\s+)?day\s+\d{1,3}$|^\d{1,2}(?::\d\d)?\s?(?:am|pm)$"
+                       r"|^(?:a\s+few|\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s+"
+                       r"(?:days?|weeks?|months?)\s+(?:ago|late|early|later)$")
+SOFTWARE_VERSION = re.compile(r"(?i)^(?:chrome|firefox|safari|edge|opera|windows|win|ios|ipados|android|macos|os x|"
+                              r"ubuntu|debian|office|excel|word|outlook|teams|python|java|node(?:\.js)?|php|ruby|go|"
+                              r"rust|postgres(?:ql)?|mysql|sap|salesforce)\s+v?\d+(?:\.\d+)*$")
 ENV_NAME = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+$")
 
 
@@ -205,6 +220,8 @@ def sanity(raw, s, e, ed):
     after = raw[e:e + 40].lstrip()
     next_word = re.match(r"[A-Za-z']+", after)
     next_word = next_word.group(0) if next_word else ""
+    if ed["kind"] != "name" and SOFTWARE_VERSION.match(re.sub(r"^(?:the|a|an)\s+", "", frm, flags=re.I)):
+        return None, "a software name and version is technical, not personal"
     if ed["kind"] != "name" and VERSION.match(re.sub(r"^(?:the|a)\s+", "", frm, flags=re.I)) \
             and re.search(r"\d+\.\d+", frm):
         return None, "version or error code is technical, not personal"
@@ -212,6 +229,12 @@ def sanity(raw, s, e, ed):
         return None, "a configuration variable name is not personal"
     if ed["kind"] == "detail" and WORK_ITEM.match(frm):
         return None, "a numbered work item (sprint, release, build) is not personal"
+    if ed["kind"] in ("detail", "place") and BARE_TIME.match(frm):
+        return None, "an ordinary time reference (a quarter, a time of day, '3 weeks ago') is not identifying"
+    if ed["kind"] == "name" and CALLED.search(raw[max(0, s - 45):s]):
+        return None, f"'{frm}' is the name of a product or tool, not a person"
+    if ed["kind"] == "name" and frm.lower() in PRONOUNS:
+        return None, f"'{frm}' is a pronoun and identifies nobody"
     if ed["kind"] == "name":
         words = frm.split()
         if len(words) == 1 and frm.lower() in EVERYDAY and sentence_start(raw, s) and next_word.lower() in VERB_AFTER:

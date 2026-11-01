@@ -134,7 +134,8 @@ nets are on for every row (`score.py --net rules`).
 | base Qwen 0.6B | 27% | 21% | 27% | 22% | 92% | 30% | 41 | 20/32 | 245 ms |
 | Apple on-device model | 52% | 72% | 13% | 29% | 96% | 37% | 76 | 12/32 | 1,249 ms |
 | trained Qwen 0.6B, model + rule nets | 85% | 94% | 82% | 58% | 96% | 71% | 18 | 32/32 | 446 ms |
-| **full pipeline** (chunks, rules, registry) | **89%** | **97%** | **87%** | **66%** | **96%** | **75%** | **21** | **32/32** | 543 ms |
+| full pipeline, round 1 model | 89% | 97% | 87% | 66% | 96% | 75% | 20 | 32/32 | 481 ms |
+| **full pipeline, round 2 model** (current) | **91%** | **98%** | **90%** | **70%** | **96%** | **78%** | **29** | **31/32** | 468 ms |
 
 The full pipeline row comes from `eval_pipeline.py` scored with `score.py --net none`. One of its
 over-edits is a pay amount ("$420") that the standard policy removes and the test labels keep.
@@ -153,6 +154,26 @@ What this shows:
 - **It is not safe enough to run unreviewed.** 29% of complaints still leak at least one span.
   The intended product shows the writer every edit before they submit, so they catch the rest.
 
+
+### Round 2 training
+
+Round 2 added 340 targeted complaints (writers naming themselves, casual place names, lowercase
+and Taglish names, public figures and brands that must stay, ages, identifying details), written
+and audited like round 1 (about 11% of lines corrected by the audit), and retrained on all 1,279
+examples (960 steps; lowest validation loss at step 600). The test set is unchanged, so the
+comparison is fair. Round 2 leaks less everywhere it can be measured and over-edits somewhat
+more (mostly month references and company names):
+
+| | round 1 | round 2 |
+|---|---|---|
+| test set, spans caught | 89.1% | **90.7%** |
+| long documents, caught | 89.1% | **90.7%** |
+| run-on text, caught | 78.8% | **84.3%** |
+| ChatGPT's external cases (`tests/external/chatgpt_round1.jsonl`) | 42/48 | **45/48** |
+| unseen cases (`tests/external/claude_unseen.jsonl`) | **18/21** | 16/21 |
+| over-edits on the test set | **20** | 29 |
+
+`adapters_best/` is the round 2 model; `adapters_round1_best/` is kept for comparison.
 
 ### Long documents
 
@@ -200,18 +221,19 @@ python3 -m venv .venv && .venv/bin/pip install mlx-lm
 python validate.py train --final && python validate.py test --final   # builds data/clean/
 python make_sft.py                                                    # data/sft/
 python -m mlx_lm lora -c lora.yaml                                    # ~25 min, writes adapters/
-python run_model.py qwen-trained --adapter adapters_best              # step-450 checkpoint
+python run_model.py qwen-trained --adapter adapters_best              # round 2, step 600
 python run_model.py qwen && python run_model.py apple-fm
 python score.py --net rules results/*-test.jsonl
 ```
 
-Training used 750 steps; validation loss was lowest at step 450 (0.192) and rose after, so
-`adapters_best/` is that checkpoint. The `apple-fm` player needs Apple Intelligence on and the
+Round 1 trained 750 steps (best at step 450, `adapters_round1_best/`); round 2 trained 960
+steps on round 1 plus round 2 data (best at step 600, `adapters_best/`). The `apple-fm` player needs Apple Intelligence on and the
 `fm` terms accepted.
 
 ## Not done yet
 
-- More training data for the writer's own name and for identifying details (66%).
+- Identifying details are still the weakest category (70%).
+- Public figures ("Jose Rizal") are still removed, and some company names now are too.
 - The model sometimes picks a wrong neutral word: a customer replaced by "a coworker". The
   registry can't fix wording the model chose for a name it detected.
 - A name that opens a sentence and was never detected ("Mark also investigated") is only warned

@@ -29,6 +29,8 @@ EVERYDAY = set("""mark will rose grace bill sue frank joy hope max jack may june
 amber ruby pearl art rich chase hunter page young king long white black brown green gray grey reed rock
 stone bishop cash dean drew gene guy jean jordan lane lee park ray rod sky star sunny tom victor wade ward
 winter amy""".split())
+PRODUCT_WORDS = set("""theme banner notice page button plan package edition mode color colour collection sale promo
+feature template app menu tab screen setting settings option period widget tier bundle gold""".split())
 NAMEISH = re.compile(r"^(?:[A-Z][a-z'’-]+|[A-Z]{2,})$")
 WORD = re.compile(r"[A-Za-z][A-Za-z'’.-]*")
 PREFIX = {"name": "PERSON", "place": "PLACE", "detail": "DETAIL"}
@@ -205,6 +207,9 @@ class Registry:
                         continue
                     if match == "alias" and pat.lower() in EVERYDAY and sentence_start(raw, s):
                         continue
+                    nxt_word = re.match(r"\s+([A-Za-z]+)", raw[e:])
+                    if ent.type == "name" and nxt_word and nxt_word.group(1).lower() in PRODUCT_WORDS:
+                        continue                    # "Grace period", "Rose Gold theme": not the person
                     if ent.type == "name":
                         nxt = SURNAME.match(raw[e:])
                         if match == "exact" and nxt and len(ent.canonical.split()) == 1 \

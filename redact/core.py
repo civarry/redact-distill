@@ -24,7 +24,7 @@ MAX_TO_WORDS = {"name": 4, "place": 4, "detail": 8, "curse": 2, "contact": 2}
 CALENDAR = set("""January February March April May June July August September October November December
 Monday Tuesday Wednesday Thursday Friday Saturday Sunday""".split())
 
-MARK = re.compile(r"\[\[(\w+):([^\[\]|]+)\|((?:\[(?:email|phone|ID) removed\]|[^\[\]|])*)\]\]")
+MARK = re.compile(r"\[\[(\w+):([^\[\]|]+)\|((?:\[(?:email|phone|ID) removed\]|\[name withheld\]|[^\[\]|])*)\]\]")
 
 
 class EditError(ValueError):
@@ -291,9 +291,14 @@ def merge_rules_at(raw, items, policy=None):
             continue
         if len(touching) == 1:
             (ms, me), med = touching[0]
-            if ms <= s and e <= me and raw[s:e].lower() not in med["to"].lower() \
-                    and ed["to"] not in RULE_PRIORITY:
+            inside = ms <= s and e <= me
+            if inside and raw[s:e].lower() not in med["to"].lower() and ed["to"] not in RULE_PRIORITY:
                 continue                    # already removed by the model's edit
+            if inside and ed["to"] in RULE_PRIORITY and len(raw[ms:me].split()) > len(raw[s:e].split()) + 3:
+                # A protected value inside a much larger model edit ("I'm 26 and I was passed over
+                # for promotion..."): replace just the value, not everything the model grabbed.
+                items = [it for it in items if it is not touching[0]] + [((s, e), {**ed, "narrowed": med["from"]})]
+                continue
         ns = min([s] + [it[0][0] for it in touching])
         ne = max([e] + [it[0][1] for it in touching])
         union = {**ed, "from": raw[ns:ne], "source": "rule",

@@ -1,0 +1,50 @@
+{"id": "train2-05-00", "verdict": "ok"}
+{"id": "train2-05-01", "verdict": "ok"}
+{"id": "train2-05-02", "verdict": "ok"}
+{"id": "train2-05-03", "verdict": "ok"}
+{"id": "train2-05-04", "verdict": "fix", "marked": "this is [[name:Ulysses|someone]] at the [[place:Taguig|]] hub and why are we being forced to come in every morning for a briefing when the app already tells us everything and our supervisor wont even cover the gas its like 80 pesos a day and [[name:Kuya Wendell|someone]] at the hub just says its policy and dont u recieve alot of complaints already", "why": "name deletion left broken sentence; invented rider role"}
+{"id": "train2-05-05", "verdict": "fix", "marked": "I received a 2 out of 5 on my review and the reason given was that I 'lack energy on the floor.' I closed three nights a week through the holiday sale, restocked the Rose Gold collection by myself twice, and still got marked down for energy. My manager [[name:Waleed|]] said it was based on 'impressions' and could not point to a single day.\n\nWill this review affect my chance at the keyholder role? Nobody could answer that. At one point I was told to be more like Michael Jordan about working through bad days, which I assume was a joke, but it was said in the middle of my review. The Nike wall reset took me and one other person eleven hours and that was not mentioned either.\n\nI am not asking for a perfect score. I would like the score to reflect the work. [[name:Waleed|He]] uses an Excel sheet for ratings, and the numbers in it do not match what I saw on the schedule.", "why": "second Waleed deletion leaves sentence without subject"}
+{"id": "train2-05-06", "verdict": "ok"}
+{"id": "train2-05-07", "verdict": "ok"}
+{"id": "train2-05-08", "verdict": "ok"}
+{"id": "train2-05-09", "verdict": "ok"}
+{"id": "train2-05-10", "verdict": "fix", "marked": "Dryer #2 in the laundry has been broken for 3 weeks. THREE WEEKS. We now send towels by van to [[place:the Marigold Suites in Pasay|another site]] and they come back late or sometimes not at all, so housekeeping runs out by lunch and guests wait.\n\nI put in the request four times. Maintenance says the part is on order. Then I see them fix the lobby fountain in one afternoon. I am not even angry anymore, just tired. We get blamed at the front desk for missing towels, and the guest comments land on us.\n\nIf the part cannot come, at least tell us so we can plan around it. And someone check the washers on the other side, because one of them is starting to make the same sound. Our sister site [[place:in Ayala Alabang|]] had a spare and nobody asked them.", "why": "Marigold Suites is a named site, unmarked"}
+{"id": "train2-05-11", "verdict": "ok"}
+{"id": "train2-05-12", "verdict": "ok"}
+{"id": "train2-05-13", "verdict": "fix", "marked": "To the management. I wish to formally raise the matter of unpaid overtime at the branch. For the past quarter, tellers have been asked to stay until the vault is reconciled, which is usually one to two hours after closing. None of this is recorded as overtime. I have worked here [[detail:fourteen years|many years]] and this was never the practice before the new branch head arrived.\n\nI understand banks must balance their books, and I do not object to staying when there is a discrepancy. My objection is that it is routine. As [[detail:the teller who handles foreign exchange|a teller]], I am also asked to prepare the end of day report, which I do not believe is in my role description.\n\nA comparison was made in a meeting to Warren Buffett, who 'worked long hours for his success.' With respect, he was not paid by the hour at our branch. I request that these hours be logged and paid, as the labor code requires.", "why": "role only one teller holds, missed detail"}
+{"id": "train2-05-14", "verdict": "ok"}
+{"id": "train2-05-15", "verdict": "ok"}
+{"id": "train2-05-16", "verdict": "ok"}
+{"id": "train2-05-17", "verdict": "ok"}
+{"id": "train2-05-18", "verdict": "ok"}
+{"id": "train2-05-19", "verdict": "ok"}
+{"id": "train2-05-20", "verdict": "ok"}
+{"id": "train2-05-21", "verdict": "ok"}
+{"id": "train2-05-22", "verdict": "ok"}
+{"id": "train2-05-23", "verdict": "ok"}
+{"id": "train2-05-24", "verdict": "fix", "marked": "i have been trying to file leave for my sisters wedding [[place:in Iloilo|]] since august and branch manager [[name:sir Ramil|]] keeps saying maybe. Banco Zamora policy says 15 days notice and i gave 90. [[name:sir Ramil|he]] approved leave for the loan officers with less notice. when i asked [[name:ma'am Teresita|]] in hr she said ask [[name:sir Ramil|him]]. this is the third leave denied this year. i am a teller with [[detail:8 years|many years]] here. regards [[name:Uzma Siddiqui|]]", "why": "loan officers not identifying; \"third\" deleted for no reason"}
+{"id": "train2-05-25", "verdict": "ok"}
+{"id": "train2-05-26", "verdict": "ok"}
+{"id": "train2-05-27", "verdict": "ok"}
+{"id": "train2-05-28", "verdict": "ok"}
+{"id": "train2-05-29", "verdict": "ok"}
+{"id": "train2-05-30", "verdict": "ok"}
+{"id": "train2-05-31", "verdict": "ok"}
+{"id": "train2-05-32", "verdict": "ok"}
+{"id": "train2-05-33", "verdict": "ok"}
+{"id": "train2-05-34", "verdict": "ok"}
+{"id": "train2-05-35", "verdict": "ok"}
+{"id": "train2-05-36", "verdict": "ok"}
+{"id": "train2-05-37", "verdict": "ok"}
+{"id": "train2-05-38", "verdict": "ok"}
+{"id": "train2-05-39", "verdict": "ok"}
+{"id": "train2-05-40", "verdict": "ok"}
+{"id": "train2-05-41", "verdict": "ok"}
+{"id": "train2-05-42", "verdict": "ok"}
+{"id": "train2-05-43", "verdict": "ok"}
+{"id": "train2-05-44", "verdict": "ok"}
+{"id": "train2-05-45", "verdict": "ok"}
+{"id": "train2-05-46", "verdict": "ok"}
+{"id": "train2-05-47", "verdict": "ok"}
+{"id": "train2-05-48", "verdict": "fix", "marked": "- [[name:Dr. Zhang|The doctor]] asks for photos of the tray setup before every patient, and I'm in my [[detail:second week|first weeks]] so I understand, but it's now every patient and I can't do chairside work with one hand on my phone. [[name:- Vuong Tran|]]", "why": "dentist role not stated; use the doctor"}
+{"id": "train2-05-49", "verdict": "ok"}
