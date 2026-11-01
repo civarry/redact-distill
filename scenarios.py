@@ -54,6 +54,28 @@ TRAPS = [
 ]
 
 
+# Round 2: each card targets a weakness measured on the test set and the external test cases.
+FOCUS = [
+    ("identifying details", 0.25, "Include 2 or more identifying details (tenure, an exact date, a role only one person "
+     "holds, a team name, a small group, an age). Mark them as detail and make them vaguer, unless the detail IS "
+     "the complaint (then keep it and remove only what narrows it down)."),
+    ("place names", 0.15, "Mention places casually, the way people do: a city, province, mall, hospital, landmark or "
+     "site name ('in Cavite', 'at the BGC office', 'near SM North', 'our Iloilo branch'). Mark each as place."),
+    ("writer names themselves", 0.15, "The writer gives their own name somewhere: 'my name is...', 'this is... from "
+     "billing', a sign-off ('- Jomar'), or a nickname. Mark it as name like any other name."),
+    ("lowercase names", 0.10, "Write casually with names in lowercase or texting style ('si kuya ben', 'told marco', "
+     "'ate joy'). Mark them as name, honorifics included."),
+    ("taglish", 0.10, "Write in light Taglish: mostly English with natural Filipino words and phrases mixed in. Same "
+     "labeling rules; keep every Filipino word exactly as written."),
+    ("public figure and brand traps", 0.15, "Include 2 or more things that look like names but must NOT be marked: "
+     "public figures or celebrities (local or international), brands and products named like people (Rose Gold "
+     "theme, Grace period, Will in a question), software and versions. Mark only real people at work."),
+    ("ages", 0.10, "Include an age in some form ('I'm 26', 'a 54-year-old patient', 'aged 40'). If the age is the "
+     "complaint (age discrimination), keep it; otherwise mark it as detail and replace it with a vague but TRUE "
+     "phrase ('in my fifties' only if 54) or delete it. Never invent a different age."),
+]
+
+
 def card(rng, industries):
     load = rng.choices([l for l, _ in LOADS], [w for _, w in LOADS])[0]
     c = {"industry": rng.choice(industries), "topic": rng.choice(TOPICS), "tone": rng.choice(TONES),
@@ -67,20 +89,31 @@ def card(rng, industries):
     return c
 
 
+def card2(rng, industries):
+    c = card(rng, industries)
+    name, _, instruction = rng.choices(FOCUS, [w for _, w, _ in FOCUS])[0]
+    if c["edits"] == "none" and name != "public figure and brand traps":
+        c["edits"] = "light: 1 to 2 edits"       # a focus needs something to mark
+    c["focus"] = name
+    c["focus_instruction"] = instruction
+    return c
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--split", choices=["train", "test", "pilot"], required=True)
+    p.add_argument("--split", choices=["train", "test", "pilot", "train2"], required=True)
     p.add_argument("--batches", type=int, default=1)
     p.add_argument("--size", type=int, default=50)
     p.add_argument("--seed", type=int, default=0)
     a = p.parse_args()
     industries = TEST_INDUSTRIES if a.split == "test" else TRAIN_INDUSTRIES
-    seed = {"train": 1000, "test": 2000, "pilot": 3000}[a.split] + a.seed
+    seed = {"train": 1000, "test": 2000, "pilot": 3000, "train2": 4000}[a.split] + a.seed
     out = Path(__file__).resolve().parent / "data" / "scenarios"
     out.mkdir(parents=True, exist_ok=True)
     for b in range(a.batches):
         rng = random.Random(seed * 100 + b)
-        cards = [{"id": f"{a.split}-{b:02d}-{i:02d}", **card(rng, industries)} for i in range(a.size)]
+        make = card2 if a.split == "train2" else card
+        cards = [{"id": f"{a.split}-{b:02d}-{i:02d}", **make(rng, industries)} for i in range(a.size)]
         path = out / f"{a.split}_{b:02d}.json"
         path.write_text(json.dumps(cards, indent=1))
         print(path)

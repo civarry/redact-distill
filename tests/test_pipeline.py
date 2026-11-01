@@ -686,6 +686,32 @@ def t46_sentence_start_replacement_capitalized():
     assert rep.text == "A colleague approved the request yesterday.", rep.text
 
 
+@test
+def t47_marker_inside_url_is_not_a_finding():
+    rep = clean(NONE, "The reset link https://app.example.com/reset?email=dana.white%40corp.example&token=a8f3k2 never arrives.")
+    text, v = apply_selection(rep, [ed["id"] for _, ed in rep.items])
+    assert not v["direct"], v["direct"]
+
+
+@test
+def t48_registry_name_followed_by_surname():
+    # The model only sees "Brian" in the second paragraph; the registry must catch "Brian O'Connell"
+    # in the first and take the surname with it.
+    doc = ("Forwarded from Brian O'Connell in accounts payable about the duplicate invoice problem this week.\n\n"
+           "Can you resend the corrected invoice to the shared mailbox before Friday please? Cheers, Brian")
+    rep = clean(Stub(lambda t, m: edits(("name", "Brian", "someone")) if t.startswith("Can you") else '{"edits": []}'), doc)
+    assert "O'Connell" not in rep.text and "Brian" not in rep.text, rep.text
+    first = [ed for (s, e), ed in rep.items if s < 60]
+    assert first and first[0]["source"] == "registry", first
+
+
+@test
+def t49_numbered_work_items_kept():
+    doc = "The payroll bug from Sprint 14 is still open after Release 3."
+    rep = clean(Stub(lambda t, m: edits(("detail", "Sprint 14", "our sprint"), ("detail", "Release 3", "a release"))), doc)
+    assert rep.text == doc, rep.text
+
+
 # Offsets: every edit's span text equals its "from"
 @test
 def t15_offsets_match_original_text():

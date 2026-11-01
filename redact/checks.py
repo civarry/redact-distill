@@ -111,9 +111,12 @@ def direct_pii(clean, policy=None):
     # Masked with quote characters: no value pattern accepts them, and unlike spaces they can't
     # let a label reach across the gap to the next line ("KEY=[secret removed]\nAuthorization:").
     masked = MARKER.sub(lambda m: '"' * len(m.group(0)), clean)
+    markers = [m.span() for m in MARKER.finditer(clean)]
     for s, e, ed in rule_hits(masked, policy):
         if ed.get("override_only"):
             continue
+        if any(a <= s and e <= b for a, b in markers):
+            continue                    # the finding is our own marker, whatever pattern matched it
         category = "profanity" if ed["kind"] == "curse" else "direct PII"
         out.append({"category": category, "text": clean[s:e], "start": s, "end": e, "marker": ed["to"],
                     "message": f"still contains {ed['to'] or 'profanity'}-type value"})

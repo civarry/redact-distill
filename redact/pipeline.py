@@ -192,6 +192,8 @@ feature template app menu tab screen setting settings option period widget tier 
 SURNAME_TAIL = re.compile(r"[ \t]+((?:O['’]|Mc|Mac)?[A-Z][a-z'’]+(?:-[A-Z][a-z'’]+)?)\b")
 VERSION = re.compile(r"(?i)^(?:[A-Za-z][\w.+-]*\s+)?(?:(?:version|ver|v)\.?\s*)?\d+(?:\.\d+){1,3}(?:[-.][a-z0-9]+)?$"
                      r"|^0x[0-9a-f]+$")
+WORK_ITEM = re.compile(r"(?i)^(?:the\s+|our\s+)?(?:sprint|release|build|phase|milestone|iteration|epic|"
+                       r"version|patch|quarter|q[1-4]|fy)\s*-?\s*\d{1,4}$")
 ENV_NAME = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+$")
 
 
@@ -208,6 +210,8 @@ def sanity(raw, s, e, ed):
         return None, "version or error code is technical, not personal"
     if ENV_NAME.match(frm):
         return None, "a configuration variable name is not personal"
+    if ed["kind"] == "detail" and WORK_ITEM.match(frm):
+        return None, "a numbered work item (sprint, release, build) is not personal"
     if ed["kind"] == "name":
         words = frm.split()
         if len(words) == 1 and frm.lower() in EVERYDAY and sentence_start(raw, s) and next_word.lower() in VERB_AFTER:

@@ -16,9 +16,13 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main():
-    rows = [json.loads(l) for l in open(ROOT / "data" / "clean" / "train.jsonl")]
+    rows = []
+    for split in ("train", "train2"):                 # round 1 data, plus round 2 targeted data if built
+        path = ROOT / "data" / "clean" / f"{split}.jsonl"
+        if path.exists():
+            rows += [json.loads(l) for l in open(path)]
     random.Random(7).shuffle(rows)
-    n_valid = 50
+    n_valid = 60
     out = ROOT / "data" / "sft"
     out.mkdir(parents=True, exist_ok=True)
     for name, part in (("valid", rows[:n_valid]), ("train", rows[n_valid:])):

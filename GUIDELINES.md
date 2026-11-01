@@ -50,6 +50,8 @@ patients. Includes surnames, initials used as names ("JR"), and handles ("@mike.
   (`the HR manager`).
 
 ### `place`: a location that narrows down who wrote it
+Cities, provinces, malls, hospitals and landmarks count too when they point to a site or a
+person: "in Cavite", "at the BGC office", "near SM North", "confined at St. Luke's".
 Branch, site, city, building, floor, wing, ward, store number, desk or bay numbers, named
 rooms: `[[place:Cebu|]]`, `[[place:the 14th floor|our floor]]`, `[[place:Ward 3B|my ward]]`.
 
@@ -85,6 +87,12 @@ shit, bitch, asshole, bullshit, dick, piss/pissed, bastard, wtf, stfu, f***, sh*
 ### `contact`: contact details and IDs
 Emails, phone numbers, employee or badge IDs, account numbers, plate numbers.
 The replacement is always one of `[email removed]`, `[phone removed]`, `[ID removed]`.
+
+## Taglish and other mixed language
+
+The same rules apply. Keep every Filipino word exactly as written; mark only names, places,
+details, profanity and contacts. Honorifics go inside the name mark: `[[name:si kuya ben|si
+someone]]` is wrong (it changes "si"); write `si [[name:kuya ben|someone]]`.
 
 ## Never
 

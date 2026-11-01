@@ -39,6 +39,11 @@ Each card is a different person. Write like them, not like an assistant:
 - **Varied content.** Mix complaints that are fair, unfair, petty, serious, confused, and
   sometimes praise. Not every writer is articulate or right.
 
+## Focus (round 2 cards)
+
+Some cards have a "focus" and a "focus_instruction". That is the main thing the card is testing:
+follow the instruction closely and make it realistic, not a parody.
+
 ## Hit the card's edit count
 
 "none" means **zero marks**: the text may still have traps (brands, job titles, mild words)

@@ -63,6 +63,9 @@ class Entity:
         return d
 
 
+SURNAME = re.compile(r"[ \t]+((?:O['’]|Mc|Mac)?[A-Z][a-z'’]+(?:-[A-Z][a-z'’]+)?|[A-Z]{2,})\b")
+
+
 def core_tokens(text):
     """Name words without titles or trailing punctuation: "Ma'am Liza Cruz," -> ["Liza", "Cruz"]."""
     out = []
@@ -203,7 +206,10 @@ class Registry:
                     if match == "alias" and pat.lower() in EVERYDAY and sentence_start(raw, s):
                         continue
                     if ent.type == "name":
-                        nxt = re.match(r"\s+([A-Z][a-z'’-]+|[A-Z]{2,})\b", raw[e:])
+                        nxt = SURNAME.match(raw[e:])
+                        if match == "exact" and nxt and len(ent.canonical.split()) == 1 \
+                                and nxt.group(1).lower() not in EVERYDAY and free(s, e + nxt.end()):
+                            e = e + nxt.end()           # "Brian" found before " O'Connell": the same person
                         if match == "alias" and nxt and nxt.group(1) not in ent.canonical.split():
                             # "Jennifer Santos" when only "Jennifer Lee" was detected: another person
                             e2 = e + nxt.end()
