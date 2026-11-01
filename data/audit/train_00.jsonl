@@ -1,0 +1,50 @@
+{"id": "train-00-00", "verdict": "ok"}
+{"id": "train-00-01", "verdict": "ok"}
+{"id": "train-00-02", "verdict": "ok"}
+{"id": "train-00-03", "verdict": "ok"}
+{"id": "train-00-04", "verdict": "ok"}
+{"id": "train-00-05", "verdict": "ok"}
+{"id": "train-00-06", "verdict": "ok"}
+{"id": "train-00-07", "verdict": "ok"}
+{"id": "train-00-08", "verdict": "ok"}
+{"id": "train-00-09", "verdict": "ok"}
+{"id": "train-00-10", "verdict": "ok"}
+{"id": "train-00-11", "verdict": "ok"}
+{"id": "train-00-12", "verdict": "ok"}
+{"id": "train-00-13", "verdict": "ok"}
+{"id": "train-00-14", "verdict": "ok"}
+{"id": "train-00-15", "verdict": "ok"}
+{"id": "train-00-16", "verdict": "ok"}
+{"id": "train-00-17", "verdict": "ok"}
+{"id": "train-00-18", "verdict": "ok"}
+{"id": "train-00-19", "verdict": "ok"}
+{"id": "train-00-20", "verdict": "ok"}
+{"id": "train-00-21", "verdict": "fix", "marked": "ive been on this site for [[detail:3 years|years]] and the foreman [[name:Domeng|]] still gives the overtime to his cousins. the rest of us stand around waiting for the concrete truck and then get sent home early with no pay for the day. last week he gave the crane signal job to his nephew who has never done it.\n\ni asked [[name:Engr. Santos|the site engineer]] about it and he said bring it up with the foreman. thats like asking the thief to guard the house.\n\nwere all on the same wage but some of us get 60 hours and some get 30. everyone on [[place:tower B level 9|my level]] knows it. not asking for special treatment just the same shot as them, i have a wife and two kids too", "why": "tenure not marked"}
+{"id": "train-00-22", "verdict": "fix", "marked": "First I want to thank HR, because when I reported it they moved fast. For six months [[name:Raul|someone]] from underwriting kept standing too close at my desk, commenting on my clothes, and texting me late at night. He did it in the elevator too. The one time I told him to stop he laughed. I felt stupid and scared. I took it to [[name:Ms. Imelda|HR]] on the Monday after he followed me into the break room and blocked the door. She listened and did not make me feel like I was exaggerating. He has been moved off [[place:the 6th floor|our floor]] and I am safer now. I just want other people to know it is okay to report. Some people here are still scared that it gets back to them.", "why": "deletion leaves 'six months from underwriting kept'"}
+{"id": "train-00-23", "verdict": "ok"}
+{"id": "train-00-24", "verdict": "ok"}
+{"id": "train-00-25", "verdict": "fix", "marked": "just wanna say thank you to the night crew, you guys are the only reason i havent quit. [[name:Jun|a coworker]] from the bakery keeps spreading rumors that i take items home, and our supervisor just tells me to be thicker skinned. [[name:Ate Marlene|someone]] at the deli told him to stop and he called her a snitch. if you need to reach me about this its [[contact:annabel.cruz@mailbox.com|[email removed]]] but please dont use my name", "why": "deletion leaves sentence without subject"}
+{"id": "train-00-26", "verdict": "ok"}
+{"id": "train-00-27", "verdict": "ok"}
+{"id": "train-00-28", "verdict": "ok"}
+{"id": "train-00-29", "verdict": "ok"}
+{"id": "train-00-30", "verdict": "fix", "marked": "THANK YOU TO [[name:CAPTAIN OBI|THE CAPTAIN]] AND THE WHOLE RAMP TEAM FOR APPROVING MY EMERGENCY LEAVE. I WAS NOT SURE IT WOULD HAPPEN, SINCE Skyline Air HAS A BLACKOUT PERIOD IN DECEMBER AND I HAD NEVER ASKED BEFORE. MY MOTHER WAS IN THE ICU FOR [[detail:9 days|SEVERAL DAYS]] AND I COULD BE THERE. [[name:Arlene|A COWORKER]] TOOK MY PUSHBACK SHIFTS WITHOUT BEING ASKED. IT IS RARE TO HAVE A CREW LIKE THAT. I HOPE THE COMPANY KNOWS HOW LUCKY IT IS.", "why": "stray 'TO AND THE WHOLE'; lowercase replacements in ALL CAPS"}
+{"id": "train-00-31", "verdict": "ok"}
+{"id": "train-00-32", "verdict": "fix", "marked": "ok so the guest in [[place:room 1204|a room]] [[name:mr Sutherland|]] was screaming at me at 2am because the wifi was slow and called me a [[curse:fucking|]] idiot and then told me to go back to where i came from and i didnt say anything because [[name:Biel|the night manager]] says never argue with guests, and then next day [[name:Ms. Hoang|the housekeeper]] told me he threw a towel at her too and left a note saying the staff are useless, and honestly this is not new because last month a couple in [[place:suite 801|another room]] [[curse:bullshit|messed up]] the whole desk and nobody did anything, i dont get paid enough for this, my coworker [[name:Zoe|]] quit because of it, we just take it, and the tips dont even cover the stress", "why": "stray 'mr'; 'nonsense' used as verb"}
+{"id": "train-00-33", "verdict": "ok"}
+{"id": "train-00-34", "verdict": "fix", "marked": "I AM POLITELY ASKING WHY [[name:Dr. Quintana|SOMEONE]] KEEPS ASKING STAFF AT [[place:the Registrar's Office|THE OFFICE]] TO STAY PAST 6PM FOR THE ENROLLMENT AUDIT WITHOUT PAY, AS HAPPENED TO ME, [[name:Aisha|A COWORKER]] AND [[name:Rey|ANOTHER COWORKER]] ON [[detail:March 11 and 12|RECENT DAYS]], WHEN EVERYONE AT Eastbrook University KNOWS THE OVERTIME FORM IS NEVER SIGNED BY [[name:Mrs. Tan|THE DEAN'S ASSISTANT]].", "why": "subject missing; lowercase replacements in ALL CAPS"}
+{"id": "train-00-35", "verdict": "fix", "marked": "Every email I send at Brightline Dental has to be copied to [[name:Dr. Okafor|the dentist]] before sending, and I have been doing this job for years without any errors, so I would like to know why.", "why": "deletion leaves 'copied to before sending'"}
+{"id": "train-00-36", "verdict": "fix", "marked": "THE COMPANY IS TELLING US SALES ARE DOWN BY 12% AND \"WE'LL SEE WHAT HAPPENS.\" THAT IS NOT AN ANSWER. [[place:The Pasig branch|OUR BRANCH]] lost two crew in October and nobody was replaced, which is how it starts. I have been here [[detail:six years|MANY YEARS]] and I know what the last round looked like, they cut hours first and then people. I am not saying it is coming, I am saying nobody will tell us. [[name:Rowena|MY MANAGER]] says \"don't worry\" in a way that makes me worry. I would like to see the numbers, or at least a promise that part-timers will be told before it is posted on the schedule.", "why": "lowercase replacements in ALL CAPS"}
+{"id": "train-00-37", "verdict": "fix", "marked": "u ppl are [[curse:fucking|]] unreal. i told [[name:Karen|someone]] in [[place:ward 5|my ward]] the nurse [[name:Joel|]] was skipping his vitals and now im getting [[curse:shit|bad]] shifts and [[name:Dr. Patel|my attending]] wont even look at me. [[curse:wtf|]] is this, [[curse:bullshit|nonsense]] that reporting means u get punished rn", "why": "'i told in my ward' broken; deleting shit changes meaning"}
+{"id": "train-00-38", "verdict": "ok"}
+{"id": "train-00-39", "verdict": "ok"}
+{"id": "train-00-40", "verdict": "ok"}
+{"id": "train-00-41", "verdict": "ok"}
+{"id": "train-00-42", "verdict": "ok"}
+{"id": "train-00-43", "verdict": "fix", "marked": "the coach group chat on whatsapp at [[place:the Ayala branch|our branch]] is so toxic and [[name:Marco|a coworker]] keeps posting pics of members without their permission and makin jokes and we all just laugh along cause hes a big dog around here and i feel so gross about it but if i leave the chat i miss the schedule changes, anyway text me on [[contact:09171234567|[phone removed]]] if you wanna know more", "why": "deletion leaves no subject"}
+{"id": "train-00-44", "verdict": "ok"}
+{"id": "train-00-45", "verdict": "ok"}
+{"id": "train-00-46", "verdict": "ok"}
+{"id": "train-00-47", "verdict": "ok"}
+{"id": "train-00-48", "verdict": "fix", "marked": "one of the line leads [[name:Bryan|]] keeps touching the female operators on the shoulder and waist and making comments abt their bodies. he did it to me twice at [[place:the SMT line|my line]]. im so angry rn cause when i told the shift head he said \"thats just how he is\".\n\nif u dont believe me ask anyone on the line. even the guys know. i was told nothing happens cause he is [[detail:close with the plant manager|well connected]] and im on a contract.\n\ni used the Teams chat for HR and no one responded in 2 weeks. pls do something. i dont want to quit, i need the job, i just dont want him near me anymore.", "why": "'at the my line'"}
+{"id": "train-00-49", "verdict": "fix", "marked": "- [[name:Alvin|A coworker]] in the bursar's office cc's my supervisor on every email that I send, even for things that are simple\n- He criticizes my work in front of other staff, such as \"this is not how you do it\" during the Thursday meeting\n- When I ask for clarification he sighs and says he already explained it\n- He gets noticeably quieter when I am in the room, I think it is because he knows he is in the wrong\n- Once he told a student I am \"new and still learning\" when I have been here for years. Please speak to him.", "why": "deletion leaves bullet without subject"}

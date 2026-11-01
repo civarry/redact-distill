@@ -1,0 +1,200 @@
+[
+ {
+  "id": "pilot-00-00",
+  "industry": "security guard agency",
+  "topic": "a manager who shouts or humiliates people",
+  "tone": "tired and defeated",
+  "style": "all lowercase with little punctuation",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "medium: 3 to 5 edits"
+ },
+ {
+  "id": "pilot-00-01",
+  "industry": "airline ground crew",
+  "topic": "last-minute schedule changes",
+  "tone": "sarcastic",
+  "style": "short and blunt",
+  "length": "1 to 2 sentences",
+  "edits": "heavy: 6 or more edits",
+  "include_detail": true
+ },
+ {
+  "id": "pilot-00-02",
+  "industry": "security guard agency",
+  "topic": "unpaid overtime",
+  "tone": "frustrated",
+  "style": "bullet points",
+  "length": "1 to 2 sentences",
+  "edits": "none"
+ },
+ {
+  "id": "pilot-00-03",
+  "industry": "university administration",
+  "topic": "no training for new hires",
+  "tone": "sarcastic",
+  "style": "run-on sentences with typos",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "the company's own name"
+ },
+ {
+  "id": "pilot-00-04",
+  "industry": "hospital nursing",
+  "topic": "praise for a coworker who helped",
+  "tone": "tired and defeated",
+  "style": "rambling, jumps between points",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a public figure or celebrity mentioned in passing",
+  "include_detail": true
+ },
+ {
+  "id": "pilot-00-05",
+  "industry": "airline ground crew",
+  "topic": "pressure to hit quotas",
+  "tone": "tired and defeated",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "an ordinary time reference (last week, every Monday)"
+ },
+ {
+  "id": "pilot-00-06",
+  "industry": "telecom field technicians",
+  "topic": "last-minute schedule changes",
+  "tone": "furious",
+  "style": "texting shorthand (u, ppl, rn, idk)",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a job title on its own with no name (the HR manager, our supervisor)",
+  "include_contact": true,
+  "include_detail": true
+ },
+ {
+  "id": "pilot-00-07",
+  "industry": "government office",
+  "topic": "return-to-office rules",
+  "tone": "appreciative",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "light: 1 to 2 edits"
+ },
+ {
+  "id": "pilot-00-08",
+  "industry": "university administration",
+  "topic": "favoritism in promotions or shift assignments",
+  "tone": "tired and defeated",
+  "style": "non-native English, small grammar slips",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "a generic shared place (the break room, the parking lot)"
+ },
+ {
+  "id": "pilot-00-09",
+  "industry": "hospital nursing",
+  "topic": "return-to-office rules",
+  "tone": "calm and factual",
+  "style": "rambling, jumps between points",
+  "length": "1 to 2 sentences",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "an ordinary time reference (last week, every Monday)"
+ },
+ {
+  "id": "pilot-00-10",
+  "industry": "telecom field technicians",
+  "topic": "someone stealing credit for work",
+  "tone": "appreciative",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "1 to 2 sentences",
+  "edits": "heavy: 6 or more edits"
+ },
+ {
+  "id": "pilot-00-11",
+  "industry": "security guard agency",
+  "topic": "fear of layoffs",
+  "tone": "tired and defeated",
+  "style": "all lowercase with little punctuation",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "medium: 3 to 5 edits"
+ },
+ {
+  "id": "pilot-00-12",
+  "industry": "construction site",
+  "topic": "unclear or changing policies",
+  "tone": "anxious",
+  "style": "short and blunt",
+  "length": "1 to 2 sentences",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a public figure or celebrity mentioned in passing"
+ },
+ {
+  "id": "pilot-00-13",
+  "industry": "gym and fitness center",
+  "topic": "micromanagement",
+  "tone": "frustrated",
+  "style": "formal and stiff",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "medium: 3 to 5 edits"
+ },
+ {
+  "id": "pilot-00-14",
+  "industry": "university administration",
+  "topic": "favoritism in promotions or shift assignments",
+  "tone": "furious",
+  "style": "non-native English, small grammar slips",
+  "length": "1 to 2 sentences",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "an ordinary time reference (last week, every Monday)"
+ },
+ {
+  "id": "pilot-00-15",
+  "industry": "software company",
+  "topic": "favoritism in promotions or shift assignments",
+  "tone": "calm and factual",
+  "style": "formal and stiff",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "none"
+ },
+ {
+  "id": "pilot-00-16",
+  "industry": "restaurant kitchen",
+  "topic": "last-minute schedule changes",
+  "tone": "sarcastic",
+  "style": "all lowercase with little punctuation",
+  "length": "1 to 2 sentences",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "the company's own name",
+  "include_detail": true
+ },
+ {
+  "id": "pilot-00-17",
+  "industry": "hotel front desk and housekeeping",
+  "topic": "understaffing and burnout",
+  "tone": "polite but firm",
+  "style": "non-native English, small grammar slips",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "heavy: 6 or more edits",
+  "include_trap": "mild words that stay (damn, crap, sucks, idiot)",
+  "include_detail": true
+ },
+ {
+  "id": "pilot-00-18",
+  "industry": "government office",
+  "topic": "a customer or patient abusing staff",
+  "tone": "calm and factual",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "1 to 2 sentences",
+  "edits": "heavy: 6 or more edits"
+ },
+ {
+  "id": "pilot-00-19",
+  "industry": "food delivery riders",
+  "topic": "unsafe working conditions",
+  "tone": "furious",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "mild words that stay (damn, crap, sucks, idiot)",
+  "include_detail": true
+ }
+]

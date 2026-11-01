@@ -1,0 +1,50 @@
+{"id": "train-04-00", "verdict": "ok"}
+{"id": "train-04-01", "verdict": "ok"}
+{"id": "train-04-02", "verdict": "ok"}
+{"id": "train-04-03", "verdict": "ok"}
+{"id": "train-04-04", "verdict": "ok"}
+{"id": "train-04-05", "verdict": "ok"}
+{"id": "train-04-06", "verdict": "ok"}
+{"id": "train-04-07", "verdict": "ok"}
+{"id": "train-04-08", "verdict": "ok"}
+{"id": "train-04-09", "verdict": "ok"}
+{"id": "train-04-10", "verdict": "ok"}
+{"id": "train-04-11", "verdict": "ok"}
+{"id": "train-04-12", "verdict": "ok"}
+{"id": "train-04-13", "verdict": "ok"}
+{"id": "train-04-14", "verdict": "ok"}
+{"id": "train-04-15", "verdict": "ok"}
+{"id": "train-04-16", "verdict": "ok"}
+{"id": "train-04-17", "verdict": "ok"}
+{"id": "train-04-18", "verdict": "ok"}
+{"id": "train-04-19", "verdict": "ok"}
+{"id": "train-04-20", "verdict": "ok"}
+{"id": "train-04-21", "verdict": "fix", "marked": "ok so basically the supervisor keeps shouting at us on the radio in front of everyone, like last night he said ur all useless if u cant even do a simple round on time. idk if this is allowed. i work the night post and the radio is heard by like 20 guards so everyone knows its me hes talking about. i got scared and my hands were shaking when i did the next round, i forgot to log one checkpoint and then he shouted more. i dont wanna get anyone fired i just want him to stop humiliating us on the air, if he has a problem tell us in person\n\nu ppl who read this pls dont tell him its from me. and also the pay slip is late again but thats another thing. ive been there [[detail:almost 2 yrs|a while]] and never had this before [[name:Sir Ireneo|he]] came, thx", "why": "tenure unmarked"}
+{"id": "train-04-22", "verdict": "ok"}
+{"id": "train-04-23", "verdict": "ok"}
+{"id": "train-04-24", "verdict": "ok"}
+{"id": "train-04-25", "verdict": "ok"}
+{"id": "train-04-26", "verdict": "ok"}
+{"id": "train-04-27", "verdict": "ok"}
+{"id": "train-04-28", "verdict": "ok"}
+{"id": "train-04-29", "verdict": "ok"}
+{"id": "train-04-30", "verdict": "ok"}
+{"id": "train-04-31", "verdict": "fix", "marked": "STILL ONLY 4 TECHS FOR THE WHOLE [[place:Quezon City|]] ZONE AND [[name:SIR JOEY|MY BOSS]] SAYS HIT THE SAME TICKET COUNT, even Tim Cook would not fix that with a memo. CALL ME ON [[contact:0917 555 0142|[phone removed]]] IF ANYONE CARES, I AM TOO TIRED.", "why": "lowercase replacement in ALL CAPS"}
+{"id": "train-04-32", "verdict": "ok"}
+{"id": "train-04-33", "verdict": "fix", "marked": "oh great another new hire put on [[place:Tower Crane 3|the crane]] with a two hour orientation, a hard hat and good vibes, [[name:Jonas|he]] asked what the red lever was and [[name:Kuya Rey|the foreman]] said mark it and we will learn, I mean bill the company for the funeral later, [[name:Engr. Imee|the safety officer]] was off since last Tuesday so, wonderful, [[place:Block 7|our block]] is going to be a legend", "why": "ordinary time reference; deletion left 'since so'"}
+{"id": "train-04-34", "verdict": "ok"}
+{"id": "train-04-35", "verdict": "fix", "marked": "- Citizen yesterday threw a folder at the window clerk [[curse:and called her a bitch|]] because the form was incomplete\n- Guard just watched from the lobby of [[place:City Hall Annex|our building]]\n- [[name:Mrs. Jaya Menon|The clerk]] cried in the stairwell near the parking lot, still working the counter after\n- [[detail:I have 14 years in this section and have seen this monthly|I have seen this monthly]], nobody does anything", "why": "deleting only the curse left 'called her a because'"}
+{"id": "train-04-36", "verdict": "ok"}
+{"id": "train-04-37", "verdict": "fix", "marked": "[[name:Dr. Jae Park|The owner]] said our compressor could hold until [[detail:the 20th|next month]], and the X-ray unit in [[place:Room 3|our back room]] is on a [[place:Makati|]] contractor's backlog, so patients wait while [[name:Dr. Ingrid|my dentist]] works like Michael Jordan with a broken ankle, and [[name:Jessa|a coworker]] sterilizes by hand.", "why": "deleting name left subject missing, attributes to dentist"}
+{"id": "train-04-38", "verdict": "ok"}
+{"id": "train-04-39", "verdict": "ok"}
+{"id": "train-04-40", "verdict": "ok"}
+{"id": "train-04-41", "verdict": "ok"}
+{"id": "train-04-42", "verdict": "fix", "marked": "- [[name:Jules|My manager]] said clients prefer \"younger trainers\" and moved me, 51, off the morning classes\n- [[name:Jules|The same manager]] told [[name:Irfan|a coworker]] to skip Friday prayer for peak hours\n- Told [[name:Ana|a female trainer]] she should not lift\n- [[place:the Katipunan branch|Our branch]] has no women on the front desk after 6", "why": "age is the complaint; keep"}
+{"id": "train-04-43", "verdict": "ok"}
+{"id": "train-04-44", "verdict": "fix", "marked": "they sent me out to a tower install with no harness training. like what. my first day. my trainer was just [[name:some guy named Isaiah|some guy]] who showed me a video and left me with a ladder. i fell nowhere but i could have. they want results and then give zero help, at all. every week its some other thing.\n\nthen when i ask questions the supervisor says why dont you know that already. because nobody taught me. i read the manual in my truck at lunch so i dont embarass myself in front of the customers. this is so unsafe and everyone in the field knows it, new guys get hurt and then they act surprised.\n\ni dont want to be the guy who complains but someone has to say it. put new hires with someone who actually trains for at least two weeks. thats all it takes", "why": "stray 'named' left behind"}
+{"id": "train-04-45", "verdict": "ok"}
+{"id": "train-04-46", "verdict": "fix", "marked": "was put on a bucket truck day two with zero training. my trainer was [[name:Jerrick|someone]] who told me to watch and learn. its been two months and i still dont know how to do the fiber splice, no one has time. i just do what i see and hope it holds", "why": "deletion left 'was who told me'"}
+{"id": "train-04-47", "verdict": "ok"}
+{"id": "train-04-48", "verdict": "ok"}
+{"id": "train-04-49", "verdict": "ok"}

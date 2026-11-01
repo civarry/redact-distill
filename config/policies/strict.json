@@ -1,0 +1,39 @@
+{
+  "policy_id": "strict",
+  "version": 1,
+  "description": "Strict privacy: placeholders for every category, exact dates removed, any warning blocks the submission.",
+  "strictness": 5,
+  "categories": {
+    "PERSON": "redact",
+    "LOCATION": "redact",
+    "DETAIL": "redact",
+    "EMAIL": "redact",
+    "PHONE": "redact",
+    "ID": "redact",
+    "CARD": "redact",
+    "SECRET": "redact",
+    "IP": "redact",
+    "ADDRESS": "redact",
+    "USERNAME": "redact",
+    "DOB": "redact",
+    "SALARY": "redact",
+    "DATE": "redact",
+    "PROFANITY": "natural"
+  },
+  "engine_rules": {
+    "salary": "remove",
+    "exact_dates": "remove"
+  },
+  "on_review": "block",
+  "review_triggers": [
+    "combination",
+    "likely_name",
+    "large_edit",
+    "possible_name",
+    "special_category"
+  ],
+  "manual_review_required": true,
+  "forwarding": {
+    "allowed": false
+  }
+}

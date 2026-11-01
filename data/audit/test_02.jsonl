@@ -1,0 +1,40 @@
+{"id": "test-02-00", "verdict": "ok"}
+{"id": "test-02-01", "verdict": "ok"}
+{"id": "test-02-02", "verdict": "ok"}
+{"id": "test-02-03", "verdict": "ok"}
+{"id": "test-02-04", "verdict": "ok"}
+{"id": "test-02-05", "verdict": "ok"}
+{"id": "test-02-06", "verdict": "ok"}
+{"id": "test-02-07", "verdict": "fix", "marked": "Starting January we must be at the [[place:Makati office|office]] four days a week although I am on the road [[place:in Batangas|]] all day, and the regional director [[name:Mr. Villaflor|]] says THIS IS NOT NEGOTIABLE.", "why": "invented 'my territory' for Batangas; delete the place instead"}
+{"id": "test-02-08", "verdict": "ok"}
+{"id": "test-02-09", "verdict": "ok"}
+{"id": "test-02-10", "verdict": "fix", "marked": "- [[name:Marlon|Someone]] texted at 8pm Thursday that I am moved from the [[place:Building C|]] 6am to the [[place:Building A|]] 10pm, and [[name:Ate Corazon|someone else]] says I will get a mark on my record if I say no, same as [[name:Joy|a coworker]] who is [[detail:7 months pregnant|pregnant]]", "why": "invented roles: Marlon has no stated role, 'Ate' is respect not 'manager'"}
+{"id": "test-02-11", "verdict": "ok"}
+{"id": "test-02-12", "verdict": "ok"}
+{"id": "test-02-13", "verdict": "ok"}
+{"id": "test-02-14", "verdict": "ok"}
+{"id": "test-02-15", "verdict": "ok"}
+{"id": "test-02-16", "verdict": "ok"}
+{"id": "test-02-17", "verdict": "ok"}
+{"id": "test-02-18", "verdict": "ok"}
+{"id": "test-02-19", "verdict": "ok"}
+{"id": "test-02-20", "verdict": "ok"}
+{"id": "test-02-21", "verdict": "ok"}
+{"id": "test-02-22", "verdict": "ok"}
+{"id": "test-02-23", "verdict": "ok"}
+{"id": "test-02-24", "verdict": "ok"}
+{"id": "test-02-25", "verdict": "ok"}
+{"id": "test-02-26", "verdict": "ok"}
+{"id": "test-02-27", "verdict": "ok"}
+{"id": "test-02-28", "verdict": "ok"}
+{"id": "test-02-29", "verdict": "fix", "marked": "we stayed till 9pm again for the emergency c-section and [[name:dr okafor|the doctor]] says we will get comp time but nobody has ever seen it on the schedule, [[name:marisol|a coworker]] asked about it and got written up [[detail:on the 3rd|recently]] so now nobody wants to bill the extra hours or mark them down", "why": "stated title is 'dr'; 'the vet' not stated"}
+{"id": "test-02-30", "verdict": "ok"}
+{"id": "test-02-31", "verdict": "fix", "marked": "pay late again rn, 9 days now. asked [[name:Cristobal|someone]] and he said ask [[name:Mei Lin|]] my TL who said ask [[name:Cristobal|him]] lol. emp id [[contact:EM-30917|[ID removed]]] if u need it, im on the [[place:Cebu|]] night team and [[detail:only 3 weeks in|new]] so scared to push, but rent is due fr", "why": "invented role 'payroll' for Cristobal"}
+{"id": "test-02-32", "verdict": "ok"}
+{"id": "test-02-33", "verdict": "fix", "marked": "I wish to note that the monthly requirement of selling 20 dental packages per technician is unrealistic and is affecting morale. [[name:Dr. Anand Rao|The doctor]] has stated that failure to meet it will be reflected in performance reviews, yet the [[place:Quezon Avenue|]] branch sees very few dental cases. I respectfully request that the target be reviewed.", "why": "invented role 'clinic director'"}
+{"id": "test-02-34", "verdict": "ok"}
+{"id": "test-02-35", "verdict": "ok"}
+{"id": "test-02-36", "verdict": "ok"}
+{"id": "test-02-37", "verdict": "ok"}
+{"id": "test-02-38", "verdict": "fix", "marked": "I submit that the requirement to account for my time in six-minute increments, together with a daily written summary to [[name:Partner Hargreave|the partner]] for [[detail:the Marlowe matter|my current matter]], exceeds supervision and approaches surveillance. Even Franz Kafka would find it excessive.", "why": "stated title is 'Partner'; 'supervising' invented"}
+{"id": "test-02-39", "verdict": "ok"}

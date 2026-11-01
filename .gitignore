@@ -1,0 +1,12 @@
+.venv
+__pycache__/
+*.pyc
+logs/
+adapters/
+.env
+*.log
+.DS_Store
+.idea/
+.vscode/
+# Local API key hashes; copy config/organizations.example.json and add your own
+config/organizations.json

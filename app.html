@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback Scrubber</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6a66; --line: #e2e0da;
+    --accent: #1f5f4a; --accent-text: #ffffff;
+    --ok: #1f6f3f; --warn: #8a5a00; --bad: #a12a2a;
+    --ok-bg: #e3f1e7; --warn-bg: #fbf0d9; --bad-bg: #f8e1e1;
+    --name: #f6dcc8; --place: #d8e6f5; --detail: #e9ddf3; --curse: #f5d6d6; --contact: #dcefe0;
+    --radius: 8px; --gap: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --panel: #1f1f1d; --text: #ecebe7; --muted: #9a9892; --line: #33322f;
+      --accent: #5fb393; --accent-text: #0d1f18;
+      --ok: #7fd39f; --warn: #f0c46a; --bad: #f19a9a;
+      --ok-bg: #1d3325; --warn-bg: #3a2f14; --bad-bg: #3d1f1f;
+      --name: #5a3d29; --place: #2c4159; --detail: #46345a; --curse: #5b2f2f; --contact: #2d4a35;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+           padding: var(--gap); margin-bottom: var(--gap); }
+  label.title { display: block; font-weight: 600; margin-bottom: 8px; }
+  textarea { width: 100%; min-height: 160px; resize: vertical; padding: 12px; font: inherit;
+             color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
+  .row { display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: var(--radius);
+           border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .text { white-space: pre-wrap; word-wrap: break-word; }
+  mark { color: inherit; border-radius: 4px; padding: 0 2px; }
+  mark.off { background: none; text-decoration: underline dotted var(--muted); }
+  .k-name { background: var(--name); } .k-place { background: var(--place); }
+  .k-detail { background: var(--detail); } .k-curse { background: var(--curse); }
+  .k-contact { background: var(--contact); }
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  ul.list li { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  ul.list li:first-child { border-top: 0; }
+  .chip { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 4px; flex: none;
+          border: 1px solid var(--line); }
+  .chip.kind { text-transform: uppercase; letter-spacing: .04em; border: 0; }
+  .chip.ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+  .chip.warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+  .chip.bad { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+  .change { flex: 1; min-width: 200px; }
+  .from { text-decoration: line-through; color: var(--muted); }
+  .to { font-weight: 600; }
+  .hidden { display: none; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .stats { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; }
+  .stat b { display: block; font-size: 18px; }
+  .banner { border-radius: var(--radius); padding: 12px var(--gap); margin-bottom: var(--gap); }
+  .banner.bad { background: var(--bad-bg); color: var(--bad); }
+  .banner.warn { background: var(--warn-bg); color: var(--warn); }
+  .banner.ok { background: var(--ok-bg); color: var(--ok); }
+  details summary { cursor: pointer; font-weight: 600; }
+  .ack { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Feedback Scrubber</h1>
+  <p class="sub">Removes names, identifying places and details, profanity and contact info. Runs on this Mac only.</p>
+
+  <section class="panel">
+    <label class="title" for="input">Your feedback</label>
+    <textarea id="input" placeholder="Paste or type feedback here"></textarea>
+    <div class="row">
+      <button id="run" class="primary">Clean it</button>
+      <button id="example">Fill an example</button>
+      <span id="status" class="muted"></span>
+    </div>
+  </section>
+
+  <section id="results" class="hidden">
+    <div id="banner" class="banner"></div>
+
+    <div class="panel">
+      <h2>Summary</h2>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div id="unchecked" class="panel hidden">
+      <h2>Needs your confirmation before copying</h2>
+      <p class="muted" id="unchecked-intro"></p>
+      <ul class="list" id="unchecked-list"></ul>
+      <label class="ack"><input type="checkbox" id="ack"> I reviewed these and edited anything that identifies someone.</label>
+    </div>
+
+    <div class="panel">
+      <div class="head">
+        <label class="title" style="margin:0">What will be submitted</label>
+        <button id="copy">Copy</button>
+      </div>
+      <div id="output" class="text"></div>
+      <p id="copy-note" class="muted"></p>
+    </div>
+
+    <div class="panel">
+      <label class="title">Original, with each edit highlighted</label>
+      <div id="original" class="text"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Detected personal information <span class="muted">(untick an edit to keep your original words)</span></h2>
+      <ul class="list" id="edits"></ul>
+    </div>
+
+    <div class="panel">
+      <h2>Privacy warnings <span class="muted">(not removed automatically; review them)</span></h2>
+      <ul class="list" id="warnings"></ul>
+      <p class="muted" id="note"></p>
+    </div>
+
+    <div class="panel">
+      <details>
+        <summary id="chunks-summary">How the text was processed</summary>
+        <ul class="list" id="chunks" style="margin-top:8px"></ul>
+      </details>
+    </div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let report = null, enabled = new Set(), validation = null, pending = 0;
+
+const EXAMPLE = "my manager Jennifer Lee yelled at me again in front of the whole team at the Makati branch, this is fucking ridiculous. " +
+  "I've been here 11 years and Ma'am Liza just watched.\n\nJennifer later told HR I was the problem. I am the only female engineer on the night shift. " +
+  "Call me at 0917 555 0142";
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function plural(n, w) { return `${n} ${w}${n === 1 ? "" : "s"}`; }
+
+async function post(path, body) {
+  const res = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+const UNCHECKED = ["failed", "truncated", "unreadable"];
+function uncheckedChunks() { return report.chunks.filter(c => UNCHECKED.includes(c.status)); }
+
+function copyAllowed() {
+  if (pending) return [false, "Updating..."];
+  if (validation.needs_ack && !$("ack").checked) return [false, "Copy is locked until you confirm the items under Needs your confirmation."];
+  return [true, ""];
+}
+
+function renderCopy() {
+  const [ok, why] = copyAllowed();
+  $("copy").disabled = !ok;
+  $("copy-note").textContent = why;
+}
+
+function renderBanner() {
+  const v = validation, b = $("banner");
+  if (v.status === "unchecked") {
+    b.className = "banner bad";
+    b.textContent = `${plural(v.unchecked_chunks.length, "part")} could not be checked by the model. Review them before submitting.`;
+  } else if (v.status === "review") {
+    b.className = "banner warn";
+    b.textContent = "Edits applied, but some things need your review (see Privacy warnings).";
+  } else {
+    b.className = "banner ok";
+    b.textContent = "Edits applied and the checks found nothing else. Checks can miss things, so read it once more.";
+  }
+}
+
+function warningCount() {
+  const v = validation;
+  return v.direct.length + (v.combination ? 1 : 0) + v.large_edits.length + v.likely_names.length + (v.possible_names.length ? 1 : 0) + v.organizational.length;
+}
+
+function renderStats() {
+  const applied = report.edits.filter(e => enabled.has(e.id)).length;
+  const bad = uncheckedChunks().length;
+  const stats = [
+    ["Parts checked", `${report.chunks.length - bad} of ${report.chunks.length}`],
+    ["People, places, details", report.entities.length],
+    ["Edits applied", `${applied} of ${report.edits.length}`],
+    ["Warnings", warningCount()],
+    ["Model time", `${(report.model_ms / 1000).toFixed(1)} s`],
+    ["Policy", validation.policy || "standard"],
+  ];
+  $("stats").innerHTML = stats.map(([k, v]) => `<div class="stat"><b>${esc(v)}</b><span class="muted">${esc(k)}</span></div>`).join("");
+}
+
+// Display only: highlights the original text. The submitted text always comes from the server.
+function renderOriginal() {
+  const doc = report.text_original;
+  let html = "", at = 0;
+  for (const e of report.edits) {
+    html += esc(doc.substring(at, e.start)) +
+      `<mark class="k-${e.kind}${enabled.has(e.id) ? "" : " off"}" title="${esc(e.kind)}">${esc(doc.substring(e.start, e.end))}</mark>`;
+    at = e.end;
+  }
+  $("original").innerHTML = html + esc(doc.substring(at));
+}
+
+function sourceChip(e) {
+  if (e.source === "rule") return `<span class="chip">fixed rule</span>`;
+  if (e.source === "registry") return `<span class="chip">${e.match === "alias" ? "same person, other mention" : "repeat"}</span>`;
+  return "";
+}
+
+function renderEdits() {
+  $("edits").innerHTML = report.edits.length ? report.edits.map(e => `
+    <li>
+      <input type="checkbox" id="${e.id}" data-id="${e.id}" ${enabled.has(e.id) ? "checked" : ""}>
+      <span class="chip kind k-${e.kind}">${esc(e.kind)}</span>
+      <label class="change" for="${e.id}">
+        <span class="from">${esc(e.from)}</span> &rarr; <span class="to">${e.to ? esc(e.to) : "<em>removed</em>"}</span>
+      </label>
+      ${sourceChip(e)}
+      ${e.large ? `<span class="chip warn">large edit: ${e.from.split(/\s+/).length} words</span>` : ""}
+      ${e.entity_id ? `<span class="muted">${esc(e.entity_id)}</span>` : ""}
+    </li>`).join("") : `<li class="muted">No edits.</li>`;
+}
+
+function renderWarnings() {
+  const v = validation, rows = [];
+  for (const d of v.direct) rows.push(`<li><span class="chip bad">still identifying</span><span class="change">“${esc(d.text)}” ${d.entity_id ? "was detected elsewhere in your text and still appears" : "is still in the text"}</span></li>`);
+  if (v.combination) {
+    const examples = v.indirect.map(i => `“${esc(i.text)}”`).slice(0, 6).join(", ");
+    rows.push(`<li><span class="chip warn">combination</span><span class="change">${esc(v.combination.message)}${examples ? ": " + examples : ""}</span></li>`);
+  }
+  for (const n of v.likely_names) rows.push(`<li><span class="chip warn">likely name</span><span class="change">${esc(n.message)}. If it is a person, edit it before submitting.</span></li>`);
+  for (const l of v.large_edits) rows.push(`<li><span class="chip warn">large edit</span><span class="change">An edit removes ${l.words} words: “${esc(l.from.slice(0, 90))}${l.from.length > 90 ? "…" : ""}”. Check that it should go.</span></li>`);
+  if (v.possible_names.length) rows.push(`<li><span class="chip">maybe a name</span><span class="change">Capitalized words nothing removed: ${v.possible_names.map(p => esc(p.text)).join(", ")}. Fine if they are brands or products.</span></li>`);
+  for (const o of v.organizational) rows.push(`<li><span class="chip">company info</span><span class="change">“${esc(o.text)}” (${esc(o.category)}) is internal company information, not personal data. Kept.</span></li>`);
+  $("warnings").innerHTML = rows.join("") || `<li class="muted">No warnings.</li>`;
+  $("note").textContent = v.note;
+}
+
+function renderUnchecked() {
+  const bad = uncheckedChunks(), direct = validation.direct;
+  $("unchecked").classList.toggle("hidden", !validation.needs_ack);
+  const parts = [];
+  if (bad.length) parts.push(`${plural(bad.length, "part")} could not be fully checked by the model; only the fixed rules (emails, phones, cards, passwords, usernames, profanity) ran on them`);
+  if (direct.length) parts.push(`${plural(direct.length, "item")} that identify someone are still in the text (usually because an edit was unticked)`);
+  $("unchecked-intro").textContent = parts.join(". ") + ".";
+  $("unchecked-list").innerHTML = bad.map(c => `
+    <li><span class="chip bad">${esc(c.status)}</span>
+      <span class="change">“${esc(report.text_original.substring(c.start, Math.min(c.end, c.start + 160)))}${c.end - c.start > 160 ? "…" : ""}”
+        <br><span class="muted">${esc(c.error || "")}</span></span></li>`).join("") +
+    direct.map(d => `<li><span class="chip bad">still identifying</span><span class="change">“${esc(d.text)}”</span></li>`).join("");
+}
+
+function renderChunks() {
+  const labels = {success: ["ok", "checked"], partial: ["warn", "checked, some edits invalid"], truncated: ["bad", "cut off"], unreadable: ["bad", "partly checked"], failed: ["bad", "not checked"]};
+  $("chunks-summary").textContent = `How the text was processed (${plural(report.chunks.length, "part")})`;
+  $("chunks").innerHTML = report.chunks.map((c, i) => {
+    const [cls, label] = labels[c.status] || ["", c.status];
+    const words = report.text_original.substring(c.start, c.end).split(/\s+/).filter(Boolean).length;
+    return `<li><span class="chip ${cls}">${esc(label)}</span><span class="change">Part ${i + 1}: ${words} words, ${plural(c.entities.length, "edit")} from the model${c.dropped.length ? `, ${c.dropped.length} invalid ignored` : ""}${c.attempts.length > 1 ? ", retried" : ""}</span><span class="muted">${Math.round(c.ms)} ms</span></li>`;
+  }).join("");
+}
+
+function renderAll(text) {
+  $("output").textContent = text;
+  renderBanner(); renderStats(); renderUnchecked(); renderOriginal(); renderEdits(); renderWarnings(); renderChunks(); renderCopy();
+}
+
+let applyTimer = null;
+function scheduleApply() {
+  pending++;
+  renderCopy();
+  clearTimeout(applyTimer);
+  applyTimer = setTimeout(async () => {
+    try {
+      const out = await post("/apply", {doc_id: report.doc_id, enabled: [...enabled]});
+      validation = out.validation;
+      renderAll(out.text);
+    } catch (err) {
+      $("status").textContent = "Could not update: " + err.message;
+    } finally {
+      pending = 0;
+      renderCopy();
+    }
+  }, 150);
+}
+
+$("edits").addEventListener("change", ev => {
+  const id = ev.target.dataset.id;
+  if (!id) return;
+  ev.target.checked ? enabled.add(id) : enabled.delete(id);
+  renderOriginal(); renderStats();
+  scheduleApply();
+});
+
+$("ack").addEventListener("change", renderCopy);
+
+$("run").addEventListener("click", async () => {
+  const text = $("input").value;
+  if (!text.trim()) { $("status").textContent = "Type or paste some feedback first."; return; }
+  $("run").disabled = true; $("run").textContent = "Cleaning...";
+  $("status").textContent = "";
+  try {
+    const data = await post("/redact", {text});
+    report = {...data, text_original: text};
+    enabled = new Set(data.edits.map(e => e.id));
+    validation = data.validation;
+    $("ack").checked = false;  // a new result always needs a fresh confirmation
+    $("results").classList.remove("hidden");
+    renderAll(data.text);
+    $("status").textContent = `${plural(data.edits.length, "edit")} in ${(data.model_ms / 1000).toFixed(1)} s`;
+  } catch (err) {
+    $("status").textContent = "Something went wrong: " + err.message;
+  } finally {
+    $("run").disabled = false; $("run").textContent = "Clean it";
+  }
+});
+
+$("example").addEventListener("click", () => { $("input").value = EXAMPLE; $("input").focus(); });
+
+$("copy").addEventListener("click", async () => {
+  if (!copyAllowed()[0]) return;
+  try { await navigator.clipboard.writeText($("output").textContent); $("copy").textContent = "Copied"; }
+  catch { $("copy").textContent = "Copy failed"; }
+  setTimeout(() => $("copy").textContent = "Copy", 1500);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{"id": "train-10-00", "verdict": "ok"}
+{"id": "train-10-01", "verdict": "ok"}
+{"id": "train-10-02", "verdict": "ok"}
+{"id": "train-10-03", "verdict": "ok"}
+{"id": "train-10-04", "verdict": "fix", "marked": "Good day. I filed my leave three months ago for [[detail:June 14|a day in June]], my daughter's graduation, and [[name:Ma'am Yolly|my manager]] denied it with no reason given. I have worked at [[place:the Greenhills branch|this branch]] for [[detail:9 years|many years]] and I have never once asked for a day in June. [[name:Sir Wency|Someone]] told me to ask [[name:Warren|a coworker]] to swap with me, but HE ALSO HAS NO LEAVE CREDITS LEFT. I am asking politely, please review how leave is approved because THIS IS NOT FAIR TO PEOPLE WITH FAMILIES. Thank you.", "why": "invented roles (assistant manager, cashier)"}
+{"id": "train-10-05", "verdict": "ok"}
+{"id": "train-10-06", "verdict": "ok"}
+{"id": "train-10-07", "verdict": "fix", "marked": "honestly big thanks to [[name:wendy|a coworker]] for taking over when that customer started screaming at me during the outage call. i will mark that ticket as resolved myself next time but she just handled it and told me to take ten minutes. rare to see that here", "why": "invented role team lead"}
+{"id": "train-10-08", "verdict": "ok"}
+{"id": "train-10-09", "verdict": "fix", "marked": "[[name:Dr. Yeung|The doctor]] now wants a written note from our office manager each time I restock gloves, which is a thrilling use of everyone's afternoon.", "why": "invented role dentist; stated title is Dr."}
+{"id": "train-10-10", "verdict": "ok"}
+{"id": "train-10-11", "verdict": "fix", "marked": "Great. New rule again. Two techs per pole job now, but we still have one truck per crew and dispatch is still handing us 6 tickets a day. Last month it was solo climbs or no bonus. Before that it was photos of every splice, now photos are banned for privacy. [[name:Wasim|Someone]] says read the memo. Which memo? There are four and they disagree. Ask [[name:Yusra|a coworker]] and she says ask [[name:Wasim|him]]. I got written up on [[detail:ticket TKT-88213|a ticket]] for following the old rule and the new rule at the same time. [[place:Zone 4|Our zone]] techs are just doing whatever and hoping.", "why": "invented roles supervisor/dispatch"}
+{"id": "train-10-12", "verdict": "ok"}
+{"id": "train-10-13", "verdict": "fix", "marked": "i am a field tech at [[place:the Cavite South depot|our depot]] and i want to list what changed about the install policy since [[detail:august 2nd|the summer]], in order.\n\nfirst, [[detail:on august 2nd|in the summer]] [[name:Yasir|someone]] told us in the huddle that every install needs a signed customer form. on september 10 [[name:Wen Li|]] from dispatch said the form is optional if the customer used the app. then on september 30 an email from [[name:Mr. Weston|someone]] said the signed form is required again but only for fiber, not for copper.\n\nmy tech id is [[contact:TFT-5532|[ID removed]]] and i was flagged for 3 installs without forms, all done in the period when forms were optional. i asked [[name:Yasir|him]] about it and he said policy is policy. i am not saying anyone is lying, i just think the changes should be written in one place with a date so we can follow them. the memo on the board has been posted twice with different dates.", "why": "invented roles supervisor/regional office"}
+{"id": "train-10-14", "verdict": "ok"}
+{"id": "train-10-15", "verdict": "ok"}
+{"id": "train-10-16", "verdict": "fix", "marked": "I am writing because the handheld radios issued to our post have not held a charge for over two months, and I am worried about what happens if there is an incident. At [[place:Gate 3|our post]] we have two radios for four guards, and the one on [[place:Tower B|my tower]] cuts out whenever it rains. I reported this to [[name:Sergeant Yosef|the sergeant]] in writing and he said maintenance would look at it. The maintenance engineer [[name:Engr. Wahid|]] came once, took a picture, and left. That was five weeks ago. I do not want to be blamed if someone gets hurt because we could not call for help.", "why": "stated title Sergeant changed to supervisor"}
+{"id": "train-10-17", "verdict": "fix", "marked": "I wish to commend [[name:Wale|someone]] for apologizing to [[name:Yinka|a colleague]] and [[name:Wei Ling|another colleague]] after he raised his voice at them in the [[place:Ikeja office|office]] [[detail:on March 3|recently]], an apology our CEO [[name:Yetunde|]] had asked him to make, which I will mark as real progress.", "why": "invented role COO"}
+{"id": "train-10-18", "verdict": "fix", "marked": "ty [[name:Yash|a coworker]] n [[name:Wynn|another coworker]] for stepping in when the client screamed at me abt the beyonce mood board, idk what id do w/o u 2 on [[detail:the Aurora account|our account]]", "why": "invented role AM"}
+{"id": "train-10-19", "verdict": "ok"}
+{"id": "train-10-20", "verdict": "ok"}
+{"id": "train-10-21", "verdict": "fix", "marked": "Hello, I started [[detail:on August 12|recently]] and have had ZERO training, only [[name:Winston|a coworker]] telling me to ask [[name:Yvonne|another coworker]], who sent me to [[name:Wilma|someone else]] in [[place:Building C|another building]], and this process honestly SUCKS since my login [[contact:EMP-55120|[ID removed]]] STILL does not work.", "why": "invented role supervisor"}
+{"id": "train-10-22", "verdict": "fix", "marked": "Last week I was afraid that reporting the medication count errors on [[place:Ward 4B|my ward]] would cost me shifts. Instead our director of nursing thanked me, our charge nurse [[name:Wilhelmina|]] kept my Monday schedule exactly the same, and [[name:Dr. Yadav|the doctor]] who found the errors wrote a note of support. I wanted to say thank you for handling it properly.", "why": "stated title is Dr., physician invented"}
+{"id": "train-10-23", "verdict": "ok"}
+{"id": "train-10-24", "verdict": "fix", "marked": "great news. the HR manager says everyone is back onsite 5 days at [[place:the Eastwood campus|the office]] starting [[detail:november 4|soon]] but there are only 60 desks for 200 of us. [[name:Wanda|A coworker]] on [[place:floor 9|our floor]] already works from a stool, [[name:Yohan|a coworker]] says hot desking builds culture, and [[name:Sir Wiley|someone]] says commute is a mindset", "why": "invented roles TL/ops head"}
+{"id": "train-10-25", "verdict": "ok"}
+{"id": "train-10-26", "verdict": "ok"}
+{"id": "train-10-27", "verdict": "ok"}
+{"id": "train-10-28", "verdict": "ok"}
+{"id": "train-10-29", "verdict": "ok"}
+{"id": "train-10-30", "verdict": "ok"}
+{"id": "train-10-31", "verdict": "fix", "marked": "I BUILT THE CLASS SCHEDULE LAST WEEK AND [[name:MS. WONG|A COWORKER]] PRESENTED IT AT THE MONDAY MEETING LIKE SHE MADE IT.", "why": "invented role coordinator"}
+{"id": "train-10-32", "verdict": "fix", "marked": "At Eastbrook University I suggested, [[detail:in the March budget meeting|in a meeting]], that scholarship forms move online. [[name:Ms. Yeo|Someone]] declined, [[name:Dr. Waleed|someone else]] never replied, and paper forms in [[place:Room 118|our office]] still pile up before moving to [[place:the Annex Building|storage]]. I have raised this for [[detail:eleven years|many years]]. I will try again, but I am tired.", "why": "invented roles director/dean"}
+{"id": "train-10-33", "verdict": "ok"}
+{"id": "train-10-34", "verdict": "ok"}
+{"id": "train-10-35", "verdict": "ok"}
+{"id": "train-10-36", "verdict": "ok"}
+{"id": "train-10-37", "verdict": "ok"}
+{"id": "train-10-38", "verdict": "ok"}
+{"id": "train-10-39", "verdict": "ok"}
+{"id": "train-10-40", "verdict": "ok"}
+{"id": "train-10-41", "verdict": "fix", "marked": "my sal still not in since [[detail:oct 15|last cycle]] and [[name:Yani|someone]] said wait 2 wks, i have rent due rn and my emp no is [[contact:G-20931|[ID removed]]] if u need it. other ppl at the [[place:Region 4 office|office]] got theirs so idk why mine is missing, pls help", "why": "invented role payroll"}
+{"id": "train-10-42", "verdict": "fix", "marked": "MY REVIEW SAYS I MISSED THE [[detail:PROJECT HELIOS|PROJECT]] DEADLINE BUT [[name:WARDA|SOMEONE]] MOVED IT TWICE LAST WEEK AND I STILL GOT A 2, THIS IS [[curse:BULLSHIT|NONSENSE]].", "why": "invented role manager"}
+{"id": "train-10-43", "verdict": "fix", "marked": "i will mark this as the first good month since [[name:dong|a coworker]] stopped mocking my accent in the [[place:Pasig studio|studio]], thanks to [[name:ms yesenia|another coworker]] for talking to him", "why": "invented roles"}
+{"id": "train-10-44", "verdict": "ok"}
+{"id": "train-10-45", "verdict": "ok"}
+{"id": "train-10-46", "verdict": "ok"}
+{"id": "train-10-47", "verdict": "fix", "marked": "i asked for ONE day off for my sisters wedding 2 months ago and the store manager said no and now the HR manager is telling me to talk to the store manager who sent me to the HR manager, im going in circles, this is so unfair im going to go anyway even if [[name:Yasser|someone]] writes me up", "why": "invented role supervisor"}
+{"id": "train-10-48", "verdict": "fix", "marked": "I would like to thank [[name:Ms. Wanjiku|a coworker]] and [[name:Mr. Yoshida|another coworker]] at ClearPath BPO for treating me fairly as [[detail:the only agent over fifty on Team Orion|an older agent on the team]]. The [[place:Alabang site|site]] has been a better place to work since they took over.", "why": "invented roles"}
+{"id": "train-10-49", "verdict": "ok"}

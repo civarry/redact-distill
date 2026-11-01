@@ -1,0 +1,399 @@
+[
+ {
+  "id": "test-02-00",
+  "industry": "e-commerce seller support",
+  "topic": "pressure to hit quotas",
+  "tone": "frustrated",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "none",
+  "include_trap": "an ordinary time reference (last week, every Monday)"
+ },
+ {
+  "id": "test-02-01",
+  "industry": "e-commerce seller support",
+  "topic": "retaliation after reporting a problem",
+  "tone": "furious",
+  "style": "run-on sentences with typos",
+  "length": "1 to 2 sentences",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "the company's own name"
+ },
+ {
+  "id": "test-02-02",
+  "industry": "e-commerce seller support",
+  "topic": "pressure to hit quotas",
+  "tone": "tired and defeated",
+  "style": "clean, well-written English",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "an ordinary time reference (last week, every Monday)"
+ },
+ {
+  "id": "test-02-03",
+  "industry": "cruise ship crew",
+  "topic": "last-minute schedule changes",
+  "tone": "furious",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "1 to 2 sentences",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a public figure or celebrity mentioned in passing",
+  "include_detail": true
+ },
+ {
+  "id": "test-02-04",
+  "industry": "veterinary clinic",
+  "topic": "a customer or patient abusing staff",
+  "tone": "frustrated",
+  "style": "texting shorthand (u, ppl, rn, idk)",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "medium: 3 to 5 edits"
+ },
+ {
+  "id": "test-02-05",
+  "industry": "e-commerce seller support",
+  "topic": "dirty restrooms or facilities",
+  "tone": "appreciative",
+  "style": "rambling, jumps between points",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "the company's own name",
+  "include_contact": true
+ },
+ {
+  "id": "test-02-06",
+  "industry": "e-commerce seller support",
+  "topic": "unsafe working conditions",
+  "tone": "polite but firm",
+  "style": "run-on sentences with typos",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "none"
+ },
+ {
+  "id": "test-02-07",
+  "industry": "pharmaceutical sales",
+  "topic": "return-to-office rules",
+  "tone": "calm and factual",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "1 to 2 sentences",
+  "edits": "medium: 3 to 5 edits"
+ },
+ {
+  "id": "test-02-08",
+  "industry": "e-commerce seller support",
+  "topic": "a customer or patient abusing staff",
+  "tone": "furious",
+  "style": "bullet points",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "light: 1 to 2 edits"
+ },
+ {
+  "id": "test-02-09",
+  "industry": "veterinary clinic",
+  "topic": "unpaid overtime",
+  "tone": "anxious",
+  "style": "rambling, jumps between points",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "none",
+  "include_trap": "the verb 'mark' or 'will' or a name-like word used normally (grace period, bill, rose, frank, sue, max)"
+ },
+ {
+  "id": "test-02-10",
+  "industry": "e-commerce seller support",
+  "topic": "last-minute schedule changes",
+  "tone": "frustrated",
+  "style": "bullet points",
+  "length": "1 to 2 sentences",
+  "edits": "heavy: 6 or more edits",
+  "include_trap": "the verb 'mark' or 'will' or a name-like word used normally (grace period, bill, rose, frank, sue, max)"
+ },
+ {
+  "id": "test-02-11",
+  "industry": "cruise ship crew",
+  "topic": "unpaid overtime",
+  "tone": "calm and factual",
+  "style": "rambling, jumps between points",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "the company's own name"
+ },
+ {
+  "id": "test-02-12",
+  "industry": "cruise ship crew",
+  "topic": "unpaid overtime",
+  "tone": "furious",
+  "style": "bullet points",
+  "length": "1 to 2 sentences",
+  "edits": "heavy: 6 or more edits",
+  "include_contact": true,
+  "include_detail": true
+ },
+ {
+  "id": "test-02-13",
+  "industry": "veterinary clinic",
+  "topic": "a customer or patient abusing staff",
+  "tone": "polite but firm",
+  "style": "run-on sentences with typos",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a job title on its own with no name (the HR manager, our supervisor)"
+ },
+ {
+  "id": "test-02-14",
+  "industry": "e-commerce seller support",
+  "topic": "late or wrong salary",
+  "tone": "furious",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "none",
+  "include_trap": "mild words that stay (damn, crap, sucks, idiot)"
+ },
+ {
+  "id": "test-02-15",
+  "industry": "cruise ship crew",
+  "topic": "sexual harassment",
+  "tone": "tired and defeated",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "1 to 2 sentences",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a brand, product or software name (Excel, SAP, Grab, Slack)",
+  "include_detail": true
+ },
+ {
+  "id": "test-02-16",
+  "industry": "pharmaceutical sales",
+  "topic": "late or wrong salary",
+  "tone": "anxious",
+  "style": "rambling, jumps between points",
+  "length": "1 to 2 sentences",
+  "edits": "none",
+  "include_trap": "a brand, product or software name (Excel, SAP, Grab, Slack)"
+ },
+ {
+  "id": "test-02-17",
+  "industry": "veterinary clinic",
+  "topic": "age, gender or religious discrimination",
+  "tone": "tired and defeated",
+  "style": "short and blunt",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "light: 1 to 2 edits"
+ },
+ {
+  "id": "test-02-18",
+  "industry": "e-commerce seller support",
+  "topic": "denied leave",
+  "tone": "frustrated",
+  "style": "short and blunt",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "light: 1 to 2 edits"
+ },
+ {
+  "id": "test-02-19",
+  "industry": "veterinary clinic",
+  "topic": "a suggestion to improve a process",
+  "tone": "tired and defeated",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a generic shared place (the break room, the parking lot)",
+  "include_detail": true
+ },
+ {
+  "id": "test-02-20",
+  "industry": "e-commerce seller support",
+  "topic": "a manager who shouts or humiliates people",
+  "tone": "sarcastic",
+  "style": "texting shorthand (u, ppl, rn, idk)",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "the verb 'mark' or 'will' or a name-like word used normally (grace period, bill, rose, frank, sue, max)"
+ },
+ {
+  "id": "test-02-21",
+  "industry": "pharmaceutical sales",
+  "topic": "retaliation after reporting a problem",
+  "tone": "polite but firm",
+  "style": "all lowercase with little punctuation",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "heavy: 6 or more edits",
+  "include_trap": "mild words that stay (damn, crap, sucks, idiot)",
+  "include_detail": true
+ },
+ {
+  "id": "test-02-22",
+  "industry": "veterinary clinic",
+  "topic": "a toxic group chat",
+  "tone": "frustrated",
+  "style": "clean, well-written English",
+  "length": "1 to 2 sentences",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a brand, product or software name (Excel, SAP, Grab, Slack)",
+  "include_contact": true,
+  "include_detail": true
+ },
+ {
+  "id": "test-02-23",
+  "industry": "law firm",
+  "topic": "denied leave",
+  "tone": "frustrated",
+  "style": "clean, well-written English",
+  "length": "1 to 2 sentences",
+  "edits": "heavy: 6 or more edits",
+  "include_trap": "a public figure or celebrity mentioned in passing"
+ },
+ {
+  "id": "test-02-24",
+  "industry": "cruise ship crew",
+  "topic": "dirty restrooms or facilities",
+  "tone": "frustrated",
+  "style": "short and blunt",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "medium: 3 to 5 edits"
+ },
+ {
+  "id": "test-02-25",
+  "industry": "cruise ship crew",
+  "topic": "bullying by a coworker",
+  "tone": "anxious",
+  "style": "texting shorthand (u, ppl, rn, idk)",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "medium: 3 to 5 edits"
+ },
+ {
+  "id": "test-02-26",
+  "industry": "veterinary clinic",
+  "topic": "dirty restrooms or facilities",
+  "tone": "frustrated",
+  "style": "formal and stiff",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "mild words that stay (damn, crap, sucks, idiot)"
+ },
+ {
+  "id": "test-02-27",
+  "industry": "pharmaceutical sales",
+  "topic": "a customer or patient abusing staff",
+  "tone": "furious",
+  "style": "rambling, jumps between points",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "medium: 3 to 5 edits"
+ },
+ {
+  "id": "test-02-28",
+  "industry": "pharmaceutical sales",
+  "topic": "micromanagement",
+  "tone": "anxious",
+  "style": "rambling, jumps between points",
+  "length": "1 to 2 sentences",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a public figure or celebrity mentioned in passing"
+ },
+ {
+  "id": "test-02-29",
+  "industry": "veterinary clinic",
+  "topic": "unpaid overtime",
+  "tone": "frustrated",
+  "style": "all lowercase with little punctuation",
+  "length": "1 to 2 sentences",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "the verb 'mark' or 'will' or a name-like word used normally (grace period, bill, rose, frank, sue, max)"
+ },
+ {
+  "id": "test-02-30",
+  "industry": "veterinary clinic",
+  "topic": "dirty restrooms or facilities",
+  "tone": "calm and factual",
+  "style": "bullet points",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a generic shared place (the break room, the parking lot)"
+ },
+ {
+  "id": "test-02-31",
+  "industry": "e-commerce seller support",
+  "topic": "late or wrong salary",
+  "tone": "frustrated",
+  "style": "texting shorthand (u, ppl, rn, idk)",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "heavy: 6 or more edits",
+  "include_detail": true
+ },
+ {
+  "id": "test-02-32",
+  "industry": "cruise ship crew",
+  "topic": "unpaid overtime",
+  "tone": "polite but firm",
+  "style": "bullet points",
+  "length": "1 to 2 sentences",
+  "edits": "light: 1 to 2 edits"
+ },
+ {
+  "id": "test-02-33",
+  "industry": "veterinary clinic",
+  "topic": "pressure to hit quotas",
+  "tone": "frustrated",
+  "style": "formal and stiff",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "light: 1 to 2 edits"
+ },
+ {
+  "id": "test-02-34",
+  "industry": "law firm",
+  "topic": "unclear or changing policies",
+  "tone": "appreciative",
+  "style": "non-native English, small grammar slips",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "a public figure or celebrity mentioned in passing"
+ },
+ {
+  "id": "test-02-35",
+  "industry": "pharmaceutical sales",
+  "topic": "last-minute schedule changes",
+  "tone": "frustrated",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "1 to 2 sentences",
+  "edits": "none",
+  "include_trap": "the company's own name"
+ },
+ {
+  "id": "test-02-36",
+  "industry": "cruise ship crew",
+  "topic": "denied leave",
+  "tone": "appreciative",
+  "style": "non-native English, small grammar slips",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a brand, product or software name (Excel, SAP, Grab, Slack)"
+ },
+ {
+  "id": "test-02-37",
+  "industry": "cruise ship crew",
+  "topic": "no training for new hires",
+  "tone": "tired and defeated",
+  "style": "bullet points",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "the company's own name"
+ },
+ {
+  "id": "test-02-38",
+  "industry": "law firm",
+  "topic": "micromanagement",
+  "tone": "tired and defeated",
+  "style": "formal and stiff",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "a public figure or celebrity mentioned in passing"
+ },
+ {
+  "id": "test-02-39",
+  "industry": "cruise ship crew",
+  "topic": "last-minute schedule changes",
+  "tone": "anxious",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "the company's own name"
+ }
+]

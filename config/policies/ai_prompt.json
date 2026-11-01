@@ -1,0 +1,36 @@
+{
+  "policy_id": "ai_prompt",
+  "version": 1,
+  "description": "Prompts bound for an external LLM provider: everything personal tokenized so the prompt still makes sense; anything uncertain is blocked rather than sent.",
+  "strictness": 4,
+  "categories": {
+    "PERSON": "tokenize",
+    "LOCATION": "tokenize",
+    "DETAIL": "redact",
+    "EMAIL": "tokenize",
+    "PHONE": "tokenize",
+    "ID": "tokenize",
+    "CARD": "redact",
+    "SECRET": "redact",
+    "IP": "redact",
+    "ADDRESS": "redact",
+    "USERNAME": "redact",
+    "DOB": "redact",
+    "SALARY": "redact",
+    "DATE": "keep",
+    "PROFANITY": "keep"
+  },
+  "engine_rules": {
+    "salary": "remove",
+    "exact_dates": "warn"
+  },
+  "on_review": "block",
+  "review_triggers": [
+    "likely_name",
+    "large_edit",
+    "special_category"
+  ],
+  "forwarding": {
+    "allowed": true
+  }
+}

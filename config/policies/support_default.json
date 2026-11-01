@@ -1,0 +1,47 @@
+{
+  "policy_id": "support_default",
+  "version": 1,
+  "description": "Customer support tickets: names and contacts tokenized so an agent can follow who is who; technical error text checked by rules only so the model never rewrites it.",
+  "strictness": 2,
+  "categories": {
+    "PERSON": "tokenize",
+    "EMAIL": "tokenize",
+    "PHONE": "tokenize",
+    "ID": "tokenize",
+    "LOCATION": "redact",
+    "ADDRESS": "redact",
+    "DETAIL": "natural",
+    "PROFANITY": "keep",
+    "CARD": "redact",
+    "SECRET": "redact",
+    "IP": "redact",
+    "USERNAME": "tokenize",
+    "DOB": "redact",
+    "SALARY": "redact",
+    "DATE": "keep"
+  },
+  "fields": {
+    "customer_name": "PERSON",
+    "*_name": "PERSON",
+    "email": "EMAIL",
+    "*_email": "EMAIL",
+    "phone": "PHONE",
+    "customer_id": "ID",
+    "error*": "rules_only",
+    "stack_trace": "rules_only",
+    "logs": "rules_only",
+    "name": "PERSON",
+    "full_name": "PERSON"
+  },
+  "engine_rules": {
+    "salary": "remove",
+    "exact_dates": "warn"
+  },
+  "on_review": "allow",
+  "review_triggers": [
+    "large_edit"
+  ],
+  "forwarding": {
+    "allowed": true
+  }
+}

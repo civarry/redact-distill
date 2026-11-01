@@ -1,0 +1,4 @@
+# Local detection engine on Apple Silicon (macOS only: MLX needs Metal)
+mlx==0.32.4
+mlx-metal==0.32.4
+mlx-lm==0.32.2

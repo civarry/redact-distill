@@ -1,0 +1,50 @@
+{"id": "train-11-00", "verdict": "ok"}
+{"id": "train-11-01", "verdict": "fix", "marked": "To whom it may concern,\n\nI am writing to raise a concern regarding the level of supervision applied to riders at [[place:the Katipunan hub|our hub]]. Since last week, [[name:Mr. Aurelio Tan|our area supervisor]] has requested a location update from me roughly every fifteen minutes, regardless of whether I am mid-delivery or waiting at a restaurant. I understand that the company needs visibility on active orders, but the application already provides this information.\n\nOn Tuesday I was asked to submit a screenshot of my route after completing an order that the system had already marked as delivered. When I explained that the order status was visible, I was told that this was \"standard procedure\" and that I should not question it. I have not been able to find such a procedure in any written policy.\n\nI would respectfully ask that the frequency of these requests be reviewed. Every interruption costs me time, and my earnings depend on completed orders. For reference, my rider account [[contact:RDR-40218|[ID removed]]] shows a consistent on-time record. I would also appreciate it if [[name:Mr. Tan|our area supervisor]] could communicate through the app and not through repeated calls while I am riding.\n\nThank you for your attention to this matter.", "why": "inconsistent replacement for same person"}
+{"id": "train-11-02", "verdict": "ok"}
+{"id": "train-11-03", "verdict": "ok"}
+{"id": "train-11-04", "verdict": "fix", "marked": "I would like to express my appreciation for the way policy changes have been handled over the past quarter. Previously, we learned of new rules through scattered Slack messages and found out about them only when something broke. Since [[name:Amadou Diallo|someone]] took over as our director, every change to the code review and on-call rules is now posted in one Confluence page, with the date and the reason.\n\nThe update to the incident escalation process was a good example. It was explained in a short meeting, the old and new steps were put side by side, and we were given two weeks before it took effect. Questions asked in Jira comments were answered within a day.\n\nOne small request: could the Confluence page also list who approved each change? Otherwise this has been a real improvement for [[detail:the payments squad|our team]], and I wanted it noted.", "why": "deletion leaves 'Since took over'"}
+{"id": "train-11-05", "verdict": "ok"}
+{"id": "train-11-06", "verdict": "ok"}
+{"id": "train-11-07", "verdict": "fix", "marked": "love closing out the front desk 2 extra hours every night off the clock, our manager [[name:Marek|]] calls it passion and [[name:Marek|he]] himself leaves at 6, the HR manager says its fine, great, also this is [[curse:bullshit|nonsense]] at [[place:the Eastwood branch|our branch]]", "why": "deletion leaves 'at the'"}
+{"id": "train-11-08", "verdict": "ok"}
+{"id": "train-11-09", "verdict": "fix", "marked": "Good morning. I want to say thank you to the company because the factory give me stable work for [[detail:four years|many years]] and I can send money to my family every month. This is very important for me.\n\nBut I want to share one thing about the overtime. Many times at the end of the shift the supervisor ask us to stay for thirty minutes or one hour to finish the boards and clean the line. We do not write this time in the time sheet, because they say it is only small time. I did not complain before because I am afraid to lose the job and also I think maybe it is normal in this country.\n\nNow I count it and it is around eight hours every month that I work without pay. Maybe other operators also have same situation. I am not angry, I just hope the company can look at this and pay for the extra time, or make the production plan so we finish on time. If it is possible, please put the overtime in the system. Thank you very much for reading my message and for the opportunity.", "why": "unmarked tenure"}
+{"id": "train-11-10", "verdict": "ok"}
+{"id": "train-11-11", "verdict": "ok"}
+{"id": "train-11-12", "verdict": "ok"}
+{"id": "train-11-13", "verdict": "ok"}
+{"id": "train-11-14", "verdict": "ok"}
+{"id": "train-11-15", "verdict": "ok"}
+{"id": "train-11-16", "verdict": "ok"}
+{"id": "train-11-17", "verdict": "ok"}
+{"id": "train-11-18", "verdict": "ok"}
+{"id": "train-11-19", "verdict": "ok"}
+{"id": "train-11-20", "verdict": "ok"}
+{"id": "train-11-21", "verdict": "fix", "marked": "Bathroom has been broken since forever. No soap, no towels, toilet clogged half the time. [[name:Ma'am Aurora|Our manager]] says call maintenance but nobody comes. I clean it myself with Clorox from the kitchen on my break and then she asks why my prep is slow. We handle food all day and this is [[curse:fucking|]] gross. The [[place:Greenhills branch|branch]] has been like this since I started. I told [[name:Ma'am Aurora|our manager]] twice. Nothing. Customers see the line outside the bathroom. Please just fix it. Lysol cannot do everything.", "why": "deletion leaves 'The has'"}
+{"id": "train-11-22", "verdict": "ok"}
+{"id": "train-11-23", "verdict": "ok"}
+{"id": "train-11-24", "verdict": "ok"}
+{"id": "train-11-25", "verdict": "fix", "marked": "i love staying until 7 for free every month end, [[name:Madhavi|my team lead]] says its part of the job, when i asked why [[name:sir Rey|the manager]] is paid for it and we are not she said ask hr, so i asked hr and [[name:Ma'am Joy|hr]] said ask her. on the [[place:6th floor|our floor]] we use Excel for all the claim totals and it crashes every day so we redo it after 5. [[detail:Since I joined in 2021|Over time]] i have probably worked around 300 hours without pay. my [[detail:colleague with the sick baby|colleague]] also stays. [[contact:badge 7731|[ID removed]]] is mine if you want to check the door log. thanks for all the free time i gave", "why": "stray 'sir'"}
+{"id": "train-11-26", "verdict": "ok"}
+{"id": "train-11-27", "verdict": "ok"}
+{"id": "train-11-28", "verdict": "ok"}
+{"id": "train-11-29", "verdict": "ok"}
+{"id": "train-11-30", "verdict": "ok"}
+{"id": "train-11-31", "verdict": "ok"}
+{"id": "train-11-32", "verdict": "ok"}
+{"id": "train-11-33", "verdict": "ok"}
+{"id": "train-11-34", "verdict": "ok"}
+{"id": "train-11-35", "verdict": "ok"}
+{"id": "train-11-36", "verdict": "ok"}
+{"id": "train-11-37", "verdict": "ok"}
+{"id": "train-11-38", "verdict": "ok"}
+{"id": "train-11-39", "verdict": "ok"}
+{"id": "train-11-40", "verdict": "ok"}
+{"id": "train-11-41", "verdict": "ok"}
+{"id": "train-11-42", "verdict": "fix", "marked": "[[name:Sir Ayodele|Someone]] shouts in front of everyone at the standup, he said I am worse than the intern. I am scared in the [[place:Pasig office|office]]. He act like he is Steve Jobs but he cannot even read code. [[detail:As the only backend developer from Visayas|Being a developer]] I feel alone. This is [[curse:fucking|]] hard.", "why": "stray 'Sir'"}
+{"id": "train-11-43", "verdict": "ok"}
+{"id": "train-11-44", "verdict": "fix", "marked": "THEY GAVE ME 2 OUT OF 5 on my review, with the note \"does not take initiative\". I have been on the ramp since last week's storm cleanup every day. [[place:AT Terminal 3|]] I did the [[detail:14-hour double shift on March 9|double shift]] when two crew called in, and who wrote the review? [[name:Mr. Alvaro|My supervisor]] who was in the office the whole time. Every Monday he says we are a family and then gives us scores like this. I am too tired to appeal. Please have somebody read the logs, they show who was there. I just want that on record.", "why": "deletion leaves 'AT I did'"}
+{"id": "train-11-45", "verdict": "fix", "marked": "honestly ppl at Threadline dont even pretend anymore. promotions go to whoever [[name:Mei|the manager]] likes, last month [[name:Mei|she]] gave the key holder spot to her nephew who has been here 2 months. i been here [[detail:3 years|many years]] and still no key. also the best shifts are always the same group lol. the [[place:Glorietta store|store]] is full of this. idk what to do rn, ppl are leaving. just tired tbh", "why": "deletion leaves 'the is'"}
+{"id": "train-11-46", "verdict": "ok"}
+{"id": "train-11-47", "verdict": "ok"}
+{"id": "train-11-48", "verdict": "ok"}
+{"id": "train-11-49", "verdict": "ok"}

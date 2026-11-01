@@ -1,0 +1,499 @@
+[
+ {
+  "id": "train-12-00",
+  "industry": "security guard agency",
+  "topic": "pressure to hit quotas",
+  "tone": "sarcastic",
+  "style": "run-on sentences with typos",
+  "length": "1 to 2 sentences",
+  "edits": "heavy: 6 or more edits",
+  "include_trap": "a public figure or celebrity mentioned in passing",
+  "include_detail": true
+ },
+ {
+  "id": "train-12-01",
+  "industry": "marketing agency",
+  "topic": "understaffing and burnout",
+  "tone": "tired and defeated",
+  "style": "all lowercase with little punctuation",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "medium: 3 to 5 edits"
+ },
+ {
+  "id": "train-12-02",
+  "industry": "bank branch",
+  "topic": "understaffing and burnout",
+  "tone": "frustrated",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "none",
+  "include_trap": "the verb 'mark' or 'will' or a name-like word used normally (grace period, bill, rose, frank, sue, max)"
+ },
+ {
+  "id": "train-12-03",
+  "industry": "hotel front desk and housekeeping",
+  "topic": "understaffing and burnout",
+  "tone": "sarcastic",
+  "style": "non-native English, small grammar slips",
+  "length": "1 to 2 sentences",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "a generic shared place (the break room, the parking lot)"
+ },
+ {
+  "id": "train-12-04",
+  "industry": "telecom field technicians",
+  "topic": "dirty restrooms or facilities",
+  "tone": "calm and factual",
+  "style": "all lowercase with little punctuation",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "medium: 3 to 5 edits"
+ },
+ {
+  "id": "train-12-05",
+  "industry": "government office",
+  "topic": "favoritism in promotions or shift assignments",
+  "tone": "tired and defeated",
+  "style": "rambling, jumps between points",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a brand, product or software name (Excel, SAP, Grab, Slack)"
+ },
+ {
+  "id": "train-12-06",
+  "industry": "construction site",
+  "topic": "an unfair performance review",
+  "tone": "tired and defeated",
+  "style": "non-native English, small grammar slips",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "medium: 3 to 5 edits"
+ },
+ {
+  "id": "train-12-07",
+  "industry": "marketing agency",
+  "topic": "bullying by a coworker",
+  "tone": "appreciative",
+  "style": "all lowercase with little punctuation",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "heavy: 6 or more edits",
+  "include_trap": "a job title on its own with no name (the HR manager, our supervisor)",
+  "include_detail": true
+ },
+ {
+  "id": "train-12-08",
+  "industry": "government office",
+  "topic": "a suggestion to improve a process",
+  "tone": "furious",
+  "style": "run-on sentences with typos",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "none",
+  "include_trap": "a generic shared place (the break room, the parking lot)"
+ },
+ {
+  "id": "train-12-09",
+  "industry": "fast food restaurant",
+  "topic": "someone stealing credit for work",
+  "tone": "frustrated",
+  "style": "texting shorthand (u, ppl, rn, idk)",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "a brand, product or software name (Excel, SAP, Grab, Slack)"
+ },
+ {
+  "id": "train-12-10",
+  "industry": "university administration",
+  "topic": "age, gender or religious discrimination",
+  "tone": "tired and defeated",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "an ordinary time reference (last week, every Monday)"
+ },
+ {
+  "id": "train-12-11",
+  "industry": "hotel front desk and housekeeping",
+  "topic": "unsafe working conditions",
+  "tone": "calm and factual",
+  "style": "all lowercase with little punctuation",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "light: 1 to 2 edits"
+ },
+ {
+  "id": "train-12-12",
+  "industry": "insurance claims office",
+  "topic": "return-to-office rules",
+  "tone": "sarcastic",
+  "style": "run-on sentences with typos",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a brand, product or software name (Excel, SAP, Grab, Slack)",
+  "include_detail": true
+ },
+ {
+  "id": "train-12-13",
+  "industry": "dental clinic",
+  "topic": "a suggestion to improve a process",
+  "tone": "polite but firm",
+  "style": "clean, well-written English",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "light: 1 to 2 edits"
+ },
+ {
+  "id": "train-12-14",
+  "industry": "software company",
+  "topic": "a customer or patient abusing staff",
+  "tone": "anxious",
+  "style": "bullet points",
+  "length": "1 to 2 sentences",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a brand, product or software name (Excel, SAP, Grab, Slack)"
+ },
+ {
+  "id": "train-12-15",
+  "industry": "supermarket",
+  "topic": "pressure to hit quotas",
+  "tone": "sarcastic",
+  "style": "bullet points",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a public figure or celebrity mentioned in passing",
+  "include_detail": true
+ },
+ {
+  "id": "train-12-16",
+  "industry": "retail clothing store",
+  "topic": "denied leave",
+  "tone": "furious",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "light: 1 to 2 edits"
+ },
+ {
+  "id": "train-12-17",
+  "industry": "software company",
+  "topic": "a manager who shouts or humiliates people",
+  "tone": "frustrated",
+  "style": "run-on sentences with typos",
+  "length": "1 to 2 sentences",
+  "edits": "light: 1 to 2 edits"
+ },
+ {
+  "id": "train-12-18",
+  "industry": "public high school",
+  "topic": "unpaid overtime",
+  "tone": "polite but firm",
+  "style": "non-native English, small grammar slips",
+  "length": "1 to 2 sentences",
+  "edits": "heavy: 6 or more edits",
+  "include_trap": "the verb 'mark' or 'will' or a name-like word used normally (grace period, bill, rose, frank, sue, max)"
+ },
+ {
+  "id": "train-12-19",
+  "industry": "hospital nursing",
+  "topic": "understaffing and burnout",
+  "tone": "furious",
+  "style": "texting shorthand (u, ppl, rn, idk)",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "none"
+ },
+ {
+  "id": "train-12-20",
+  "industry": "early-stage startup",
+  "topic": "a manager who shouts or humiliates people",
+  "tone": "sarcastic",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "1 to 2 sentences",
+  "edits": "medium: 3 to 5 edits",
+  "include_detail": true
+ },
+ {
+  "id": "train-12-21",
+  "industry": "public high school",
+  "topic": "last-minute schedule changes",
+  "tone": "frustrated",
+  "style": "short and blunt",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "heavy: 6 or more edits",
+  "include_trap": "a job title on its own with no name (the HR manager, our supervisor)"
+ },
+ {
+  "id": "train-12-22",
+  "industry": "food delivery riders",
+  "topic": "someone stealing credit for work",
+  "tone": "appreciative",
+  "style": "bullet points",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_contact": true
+ },
+ {
+  "id": "train-12-23",
+  "industry": "fast food restaurant",
+  "topic": "favoritism in promotions or shift assignments",
+  "tone": "frustrated",
+  "style": "bullet points",
+  "length": "1 to 2 sentences",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "the verb 'mark' or 'will' or a name-like word used normally (grace period, bill, rose, frank, sue, max)",
+  "include_detail": true
+ },
+ {
+  "id": "train-12-24",
+  "industry": "insurance claims office",
+  "topic": "last-minute schedule changes",
+  "tone": "tired and defeated",
+  "style": "rambling, jumps between points",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "light: 1 to 2 edits"
+ },
+ {
+  "id": "train-12-25",
+  "industry": "bank branch",
+  "topic": "sexual harassment",
+  "tone": "tired and defeated",
+  "style": "short and blunt",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "heavy: 6 or more edits",
+  "include_trap": "a generic shared place (the break room, the parking lot)"
+ },
+ {
+  "id": "train-12-26",
+  "industry": "bank branch",
+  "topic": "broken equipment nobody fixes",
+  "tone": "frustrated",
+  "style": "bullet points",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "light: 1 to 2 edits"
+ },
+ {
+  "id": "train-12-27",
+  "industry": "airline ground crew",
+  "topic": "a customer or patient abusing staff",
+  "tone": "polite but firm",
+  "style": "rambling, jumps between points",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "the verb 'mark' or 'will' or a name-like word used normally (grace period, bill, rose, frank, sue, max)"
+ },
+ {
+  "id": "train-12-28",
+  "industry": "airline ground crew",
+  "topic": "a toxic group chat",
+  "tone": "appreciative",
+  "style": "clean, well-written English",
+  "length": "1 to 2 sentences",
+  "edits": "heavy: 6 or more edits",
+  "include_trap": "a public figure or celebrity mentioned in passing",
+  "include_detail": true
+ },
+ {
+  "id": "train-12-29",
+  "industry": "electronics factory",
+  "topic": "age, gender or religious discrimination",
+  "tone": "furious",
+  "style": "short and blunt",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "heavy: 6 or more edits"
+ },
+ {
+  "id": "train-12-30",
+  "industry": "government office",
+  "topic": "someone stealing credit for work",
+  "tone": "frustrated",
+  "style": "texting shorthand (u, ppl, rn, idk)",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_detail": true
+ },
+ {
+  "id": "train-12-31",
+  "industry": "hotel front desk and housekeeping",
+  "topic": "a suggestion to improve a process",
+  "tone": "appreciative",
+  "style": "rambling, jumps between points",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "heavy: 6 or more edits",
+  "include_detail": true
+ },
+ {
+  "id": "train-12-32",
+  "industry": "software company",
+  "topic": "no training for new hires",
+  "tone": "sarcastic",
+  "style": "bullet points",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "light: 1 to 2 edits"
+ },
+ {
+  "id": "train-12-33",
+  "industry": "insurance claims office",
+  "topic": "a manager who shouts or humiliates people",
+  "tone": "polite but firm",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a brand, product or software name (Excel, SAP, Grab, Slack)",
+  "include_contact": true,
+  "include_detail": true
+ },
+ {
+  "id": "train-12-34",
+  "industry": "fast food restaurant",
+  "topic": "no training for new hires",
+  "tone": "appreciative",
+  "style": "clean, well-written English",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a job title on its own with no name (the HR manager, our supervisor)"
+ },
+ {
+  "id": "train-12-35",
+  "industry": "warehouse and logistics",
+  "topic": "understaffing and burnout",
+  "tone": "anxious",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_detail": true
+ },
+ {
+  "id": "train-12-36",
+  "industry": "BPO / call center (voice support)",
+  "topic": "someone stealing credit for work",
+  "tone": "calm and factual",
+  "style": "short and blunt",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "heavy: 6 or more edits",
+  "include_trap": "a public figure or celebrity mentioned in passing",
+  "include_detail": true
+ },
+ {
+  "id": "train-12-37",
+  "industry": "gym and fitness center",
+  "topic": "praise for a coworker who helped",
+  "tone": "polite but firm",
+  "style": "bullet points",
+  "length": "1 to 2 sentences",
+  "edits": "heavy: 6 or more edits"
+ },
+ {
+  "id": "train-12-38",
+  "industry": "government office",
+  "topic": "broken equipment nobody fixes",
+  "tone": "tired and defeated",
+  "style": "run-on sentences with typos",
+  "length": "1 to 2 sentences",
+  "edits": "heavy: 6 or more edits",
+  "include_trap": "the verb 'mark' or 'will' or a name-like word used normally (grace period, bill, rose, frank, sue, max)"
+ },
+ {
+  "id": "train-12-39",
+  "industry": "construction site",
+  "topic": "return-to-office rules",
+  "tone": "appreciative",
+  "style": "bursts of ALL CAPS when angry",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "light: 1 to 2 edits",
+  "include_contact": true
+ },
+ {
+  "id": "train-12-40",
+  "industry": "hotel front desk and housekeeping",
+  "topic": "micromanagement",
+  "tone": "appreciative",
+  "style": "formal and stiff",
+  "length": "one long paragraph (80-150 words)",
+  "edits": "heavy: 6 or more edits"
+ },
+ {
+  "id": "train-12-41",
+  "industry": "BPO / call center (voice support)",
+  "topic": "retaliation after reporting a problem",
+  "tone": "polite but firm",
+  "style": "run-on sentences with typos",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "heavy: 6 or more edits",
+  "include_detail": true
+ },
+ {
+  "id": "train-12-42",
+  "industry": "hospital nursing",
+  "topic": "bullying by a coworker",
+  "tone": "calm and factual",
+  "style": "clean, well-written English",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a job title on its own with no name (the HR manager, our supervisor)"
+ },
+ {
+  "id": "train-12-43",
+  "industry": "supermarket",
+  "topic": "dirty restrooms or facilities",
+  "tone": "furious",
+  "style": "rambling, jumps between points",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "the verb 'mark' or 'will' or a name-like word used normally (grace period, bill, rose, frank, sue, max)"
+ },
+ {
+  "id": "train-12-44",
+  "industry": "food delivery riders",
+  "topic": "age, gender or religious discrimination",
+  "tone": "appreciative",
+  "style": "texting shorthand (u, ppl, rn, idk)",
+  "length": "1 to 2 sentences",
+  "edits": "none",
+  "include_trap": "a job title on its own with no name (the HR manager, our supervisor)"
+ },
+ {
+  "id": "train-12-45",
+  "industry": "marketing agency",
+  "topic": "praise for a coworker who helped",
+  "tone": "sarcastic",
+  "style": "rambling, jumps between points",
+  "length": "1 to 2 sentences",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "the company's own name"
+ },
+ {
+  "id": "train-12-46",
+  "industry": "insurance claims office",
+  "topic": "someone stealing credit for work",
+  "tone": "calm and factual",
+  "style": "clean, well-written English",
+  "length": "two or three paragraphs (150-250 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_contact": true,
+  "include_detail": true
+ },
+ {
+  "id": "train-12-47",
+  "industry": "hospital nursing",
+  "topic": "dirty restrooms or facilities",
+  "tone": "furious",
+  "style": "run-on sentences with typos",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "a brand, product or software name (Excel, SAP, Grab, Slack)"
+ },
+ {
+  "id": "train-12-48",
+  "industry": "telecom field technicians",
+  "topic": "last-minute schedule changes",
+  "tone": "appreciative",
+  "style": "clean, well-written English",
+  "length": "1 to 2 sentences",
+  "edits": "light: 1 to 2 edits",
+  "include_trap": "a public figure or celebrity mentioned in passing"
+ },
+ {
+  "id": "train-12-49",
+  "industry": "hospital nursing",
+  "topic": "retaliation after reporting a problem",
+  "tone": "frustrated",
+  "style": "non-native English, small grammar slips",
+  "length": "one short paragraph (40-80 words)",
+  "edits": "medium: 3 to 5 edits",
+  "include_trap": "a public figure or celebrity mentioned in passing",
+  "include_detail": true
+ }
+]

@@ -1,0 +1,48 @@
+{
+  "policy_id": "hr_default",
+  "version": 1,
+  "description": "HR forms: contact details, government and employee IDs removed; employment facts kept where they are the point; sensitive combinations held for review.",
+  "strictness": 3,
+  "categories": {
+    "PERSON": "tokenize",
+    "EMAIL": "redact",
+    "PHONE": "redact",
+    "ID": "redact",
+    "ADDRESS": "redact",
+    "LOCATION": "natural",
+    "DETAIL": "natural",
+    "PROFANITY": "natural",
+    "CARD": "redact",
+    "SECRET": "redact",
+    "IP": "redact",
+    "USERNAME": "redact",
+    "DOB": "redact",
+    "SALARY": "redact",
+    "DATE": "keep"
+  },
+  "fields": {
+    "employee_name": "PERSON",
+    "*_name": "PERSON",
+    "email": "EMAIL",
+    "phone": "PHONE",
+    "employee_id": "ID",
+    "sss_number": "ID",
+    "tin": "ID",
+    "name": "PERSON",
+    "full_name": "PERSON"
+  },
+  "engine_rules": {
+    "salary": "remove",
+    "exact_dates": "warn"
+  },
+  "on_review": "hold",
+  "review_triggers": [
+    "combination",
+    "likely_name",
+    "large_edit",
+    "special_category"
+  ],
+  "forwarding": {
+    "allowed": true
+  }
+}

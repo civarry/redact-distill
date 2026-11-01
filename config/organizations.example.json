@@ -1,0 +1,33 @@
+{
+  "organizations": [
+    {
+      "org_id": "example-org",
+      "name": "Development organization",
+      "api_keys": [
+        {
+          "key_id": "dev-support",
+          "sha256": "<sha256 of the key from: python -m gateway.keys new>",
+          "application": "support-portal",
+          "allowed_policies": [
+            "support_default",
+            "strict"
+          ],
+          "default_policy": "support_default",
+          "min_strictness": 2
+        },
+        {
+          "key_id": "dev-hr",
+          "sha256": "<sha256 of the key from: python -m gateway.keys new>",
+          "application": "hr-forms",
+          "allowed_policies": [
+            "hr_default",
+            "feedback_default",
+            "strict"
+          ],
+          "default_policy": "hr_default",
+          "min_strictness": 2
+        }
+      ]
+    }
+  ]
+}

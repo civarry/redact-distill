@@ -1,0 +1,37 @@
+{
+  "policy_id": "feedback_default",
+  "version": 1,
+  "description": "Anonymous employee feedback: minimal natural edits so the feedback reads as the employee wrote it; contact details and credentials get placeholders. Warnings (unique roles, small groups, sensitive data) do not hold the submission: they are returned so the writer sees them and decides before submitting.",
+  "strictness": 2,
+  "categories": {
+    "PERSON": "natural",
+    "LOCATION": "natural",
+    "DETAIL": "natural",
+    "PROFANITY": "natural",
+    "EMAIL": "redact",
+    "PHONE": "redact",
+    "ID": "redact",
+    "CARD": "redact",
+    "SECRET": "redact",
+    "IP": "redact",
+    "ADDRESS": "redact",
+    "USERNAME": "redact",
+    "DOB": "redact",
+    "SALARY": "redact",
+    "DATE": "redact"
+  },
+  "engine_rules": {
+    "salary": "remove",
+    "exact_dates": "warn"
+  },
+  "on_review": "allow",
+  "review_triggers": [
+    "combination",
+    "likely_name",
+    "large_edit",
+    "special_category"
+  ],
+  "forwarding": {
+    "allowed": true
+  }
+}

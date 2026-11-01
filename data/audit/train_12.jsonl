@@ -1,0 +1,50 @@
+{"id": "train-12-00", "verdict": "ok"}
+{"id": "train-12-01", "verdict": "ok"}
+{"id": "train-12-02", "verdict": "ok"}
+{"id": "train-12-03", "verdict": "ok"}
+{"id": "train-12-04", "verdict": "ok"}
+{"id": "train-12-05", "verdict": "ok"}
+{"id": "train-12-06", "verdict": "ok"}
+{"id": "train-12-07", "verdict": "ok"}
+{"id": "train-12-08", "verdict": "ok"}
+{"id": "train-12-09", "verdict": "ok"}
+{"id": "train-12-10", "verdict": "ok"}
+{"id": "train-12-11", "verdict": "ok"}
+{"id": "train-12-12", "verdict": "ok"}
+{"id": "train-12-13", "verdict": "ok"}
+{"id": "train-12-14", "verdict": "ok"}
+{"id": "train-12-15", "verdict": "ok"}
+{"id": "train-12-16", "verdict": "ok"}
+{"id": "train-12-17", "verdict": "ok"}
+{"id": "train-12-18", "verdict": "ok"}
+{"id": "train-12-19", "verdict": "ok"}
+{"id": "train-12-20", "verdict": "ok"}
+{"id": "train-12-21", "verdict": "ok"}
+{"id": "train-12-22", "verdict": "ok"}
+{"id": "train-12-23", "verdict": "fix", "marked": "- [[name:Rommel|The assistant manager]] gives every Friday close to his cousin [[name:Bernard|]] at [[place:the Kamuning branch|our branch]] and I have been on the same opening shift since [[detail:March 2023|a long time ago]]\n- I mark my availability every week and it will never get read, max hours always go to the same three people", "why": "'since a long time' ungrammatical"}
+{"id": "train-12-24", "verdict": "fix", "marked": "they moved my shift again, its the 3rd time this month, i had a dentist thing and the kids pickup and [[name:Bryce|someone]] from scheduling just said \"it is what it is\". i dont know. i just want to know my week by friday, is that too much. anyway the printer is also broken", "why": "capitalized replacement mid-sentence in lowercase text"}
+{"id": "train-12-25", "verdict": "ok"}
+{"id": "train-12-26", "verdict": "fix", "marked": "- the cash counter on teller line 2 jams every few notes and has since August, so we count by hand now\n- the passbook printer prints half the line and then stops, customers get mad at us for it\n- the AC in the back office is dead, it was 33 degrees in there on Tuesday and the server rack is in the same room\n- the queue number display shows the wrong number about once an hour so people walk up to the wrong window\n- reported all of it to [[name:Ravi|someone]] in facilities with photos, got a thumbs up emoji and nothing else\n- we keep being told there is a vendor contract, the vendor has not shown up in two months\n\nwe are not asking for anything fancy. we are asking for a counter that counts. every day we lose maybe an hour total on the manual count and our balancing is off because of it, and then we are the ones asked to explain the variance", "why": "deletion leaves 'to in facilities'"}
+{"id": "train-12-27", "verdict": "ok"}
+{"id": "train-12-28", "verdict": "ok"}
+{"id": "train-12-29", "verdict": "fix", "marked": "[[name:Mr. Ravelo|The line supervisor]] told [[name:Bao|a coworker]] and me that women over 40 are \"too slow for SMT\". [[place:Line 5|Our line]] has [[detail:6|several]] women over 40. He moved us to packing. This is [[curse:fucking|]] disgusting. Ask [[name:Imelda|a coworker]], she heard it.", "why": "age is the complaint; keep it, remove only the count"}
+{"id": "train-12-30", "verdict": "ok"}
+{"id": "train-12-31", "verdict": "ok"}
+{"id": "train-12-32", "verdict": "ok"}
+{"id": "train-12-33", "verdict": "ok"}
+{"id": "train-12-34", "verdict": "ok"}
+{"id": "train-12-35", "verdict": "ok"}
+{"id": "train-12-36", "verdict": "ok"}
+{"id": "train-12-37", "verdict": "ok"}
+{"id": "train-12-38", "verdict": "ok"}
+{"id": "train-12-39", "verdict": "ok"}
+{"id": "train-12-40", "verdict": "fix", "marked": "I wish to express my sincere appreciation to [[name:Mr. Bastian|the general manager]] for the recent reduction in hourly room inspections. Formerly, [[name:Ms. Radhika|the executive housekeeper]] required each attendant on [[place:the 6th floor|our floor]] to report by radio after every room, which interrupted the work considerably. After [[detail:my 9 years|my years]] of service, I found this to be quite unnecessary. My colleague [[name:Bakari|]] and the attendants in [[place:the Garden Wing|our wing]] have expressed the same relief. I would respectfully ask that the new arrangement remain in place, and that supervisors continue to trust us to complete our assigned rooms without constant supervision.", "why": "deletion leaves 'attendants in have'"}
+{"id": "train-12-41", "verdict": "ok"}
+{"id": "train-12-42", "verdict": "ok"}
+{"id": "train-12-43", "verdict": "ok"}
+{"id": "train-12-44", "verdict": "ok"}
+{"id": "train-12-45", "verdict": "ok"}
+{"id": "train-12-46", "verdict": "ok"}
+{"id": "train-12-47", "verdict": "ok"}
+{"id": "train-12-48", "verdict": "ok"}
+{"id": "train-12-49", "verdict": "fix", "marked": "After I report the medication error, [[name:Ma'am Rochelle|my head nurse]] put me on night shift only, like I am Florence Nightingale who must suffer. Since September I am never on day shift. [[name:Dr. Bautista|A doctor]] told me quietly that it is because I wrote the report. I am scared but I want somebody to know.", "why": "'Since recently' ungrammatical; month alone is ordinary time reference"}
