@@ -203,6 +203,15 @@ more (mostly month references and company names):
 
 `adapters_best/` is the round 2 model; `adapters_round1_best/` is kept for comparison.
 
+The round 2 model on its own, without the rules, registry and checks
+(`results/qwen-trained-test-round2.jsonl`, `score.py --net none`): 86.3% of spans caught (names
+96%, places 88%, details 65%, contacts 89%, profanity 50%), 70.5% of messages fully safe. The
+full pipeline raises that to 90.9% and 78%.
+
+Merging the adapter into the base model was tested and not adopted: merged into 4-bit weights it
+dropped to 89.6% (the 4-bit rounding erases part of the trained correction), at full precision
+90.5%, at 8-bit 90.1%. The adapter loaded on the 4-bit base is what all results use.
+
 ### Long documents
 
 `bench.py` joins 5 test complaints into one document (40 documents, median 424 words) so every
